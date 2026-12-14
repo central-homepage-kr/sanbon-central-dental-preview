@@ -2227,93 +2227,97 @@ img[src$="kang-profile.png"]{background:radial-gradient(ellipse at 30% 32%,#f0e6
  background:linear-gradient(172deg,#fffbf4f5 0%,#f4e7d9ab 35%,#c9af987a 68%,#faf4edee 100%);
 }
 
-/* 의료진 소개. Each doctor introduces one field of care. */
-.profile-story{padding:clamp(24px,3vw,48px) 0 52px;background:radial-gradient(ellipse at 50% 0,#fffdf9,transparent 65%),linear-gradient(152deg,#f9f3ec 0%,#f2e6da 62%,#f9f5f1);color:#322c29}
-.profile-story .doctors{width:min(1120px,92%)}
-.profile-intro{text-align:center;margin:0 auto}
-.profile-intro .profiles-heading{margin:0;font-size:clamp(27px,3.2vw,44px);font-weight:500;line-height:1.3;letter-spacing:-.056em}
-.profile-intro strong{font-weight:780;color:#7a4328}
-.profile-intro p{font-size:clamp(16px,1.35vw,20px);margin:11px auto 0;color:#62554e;line-height:1.58;text-wrap:balance}
-.profile-story .doctors{max-width:990px}
-.profile-people{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:905px;margin:clamp(20px,2vw,30px) auto 0}
-.profile-people button{display:grid;grid-template-columns:38% 1fr;gap:0;position:relative;text-align:left;color:#382d28;background:#fffdfa;border:1px solid white;box-shadow:0 5px 14px #502c1a14;border-radius:16px}
-.person-face{position:relative;align-self:stretch;min-height:98px;border-radius:15px 0 0 15px;overflow:hidden;background:#e9ded1}
-.person-face img{position:absolute;width:100%;height:100%;inset:0;object-fit:cover;object-position:50% 10%}
-.person-face img[src$="kang-profile.png"]{object-position:50% 0}
-.person-label{display:flex;flex-direction:column;gap:3px;align-items:flex-start;padding:10px 11%;line-height:1.36;white-space:nowrap}
-.person-label b{font-size:clamp(18px,1.8vw,23px);font-weight:740;letter-spacing:-.05em}
-.person-label b span{font-size:.7em;font-weight:550}
-.person-label small{font-size:16px;color:#8d4a2c;font-weight:620}
-.profile-people button[aria-pressed=true]{background:#382e2a;color:#fffdf9;box-shadow:0 5px 15px #49261128;border-color:#483832}
-.profile-people button[aria-pressed=true] small{color:#ffc788}
-.profile-people button[aria-pressed=true]::after{content:"";position:absolute;width:13px;height:13px;background:#382e2a;bottom:-6px;left:calc(50% - 6px);transform:rotate(45deg);border-radius:2px}
-.profile-story .doctor{display:grid;grid-template-columns:48% 52%;gap:0;align-items:stretch;margin-top:26px;padding:0;border:1px solid #fff;border-radius:22px;box-shadow:0 10px 32px #512f1316;overflow:hidden;background:#fffdfb}
-.specialist-banner{display:flex;position:relative;isolation:isolate;align-items:flex-end;overflow:hidden;background:#f7ebdb;min-height:290px}
-.goal-photo{position:absolute;z-index:-2;right:0;inset-block:0;width:100%;background:url('assets/goal-strip.jpg') left 45%/303% auto no-repeat}
-.goal-photo[data-scene="smile"]{background-position:50% 47%}
-.goal-photo[data-scene="life"]{background-position:100% 34%}
-.specialist-banner::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(12deg,#2c1a12ed,#331b0e7d 33%,transparent 60%)}
-.goal-message{padding:clamp(20px,2vw,30px)}
-.goal-message span{font-weight:750;font-size:16px;color:#ffcf9c;display:flex;align-items:center;gap:8px}
-.goal-message span::before{content:"";width:19px;height:2px;background:#ffb15d}
-.goal-message h2{color:white;font-size:clamp(22px,2.05vw,31px);text-shadow:0 1px 5px #341b103d;margin:4px 0 0;line-height:1.35;letter-spacing:-.045em;font-weight:700}
-.specialist-text{padding:clamp(24px,3vw,36px);align-self:center}
-.specialist-field{color:#94461e;font-size:clamp(14px,1.31vw,17px);font-weight:650;letter-spacing:-.042em;line-height:1.45}
-.specialist-name{display:flex;align-items:center;justify-content:space-between;gap:4px;margin:2px 0 10px}
-.specialist-name h3{font-size:clamp(24px,2vw,31px);line-height:1.35;letter-spacing:-.04em;margin:0;font-weight:730}
-.specialist-name h3 span{font-size:.68em;font-weight:570}
-.specialist-name .cv-btn{gap:5px;font-size:14px;border-radius:30px;padding:5px 11px;min-height:36px;border-color:#dfcdbd;color:#613b25;background:#fffcf8;white-space:nowrap}
-.specialist-text p{line-height:1.68;color:#554d47;font-size:clamp(16px,1.3vw,18px);margin:0;text-wrap:pretty}
-.specialist-question{display:flex;gap:9px;align-items:center;margin-top:18px;padding-top:14px;border-top:1px solid #e9dcd1;line-height:1.48;letter-spacing:-.038em;font-weight:620;font-size:16px;color:#53372a}
-.specialist-question b{font-size:1.15em;color:#ac5422}
-.specialist-question svg{margin-left:auto;flex-shrink:0;color:#a85021}
-.profile-next{display:flex;justify-content:center;gap:35px;margin-top:20px}
-.profile-next a{min-height:44px;display:flex;align-items:center;gap:8px;font-size:16px;color:#63432f;font-weight:600}
-.profile-next svg{color:#af561e}
+/* 의료진 소개. Portraits, titles and biographies come from the clinic directory. */
+.profile-story{color:#302724;padding:clamp(30px,3vw,52px) 0;background:linear-gradient(165deg,#fffcf8,#f5efe8 70%,#fcf9f6)}
+.profile-story .doctors{width:min(92%,1080px)}
+.profile-intro{text-align:center}
+.profile-intro .profiles-heading{margin:0;letter-spacing:-.055em;font-size:clamp(26px,3vw,42px);line-height:1.29;font-weight:520}
+.profile-intro .profiles-heading strong{color:#81482e;font-weight:730;display:block}
+.profile-intro p{font-size:clamp(16px,1.46vw,20px);margin:12px auto 0;line-height:1.5;color:#66544b;letter-spacing:-.038em}
+.profile-people{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:740px;margin:clamp(22px,2.5vw,34px) auto 0;background:#eee5db;border-radius:15px;border:1px solid #e7dbcf;padding:4px}
+.profile-people button{display:flex;align-items:center;position:relative;color:#67574e;gap:10px;border-radius:12px;padding:12px 4px;line-height:1.26;min-height:54px}
+.profile-people b{font-size:clamp(17px,1.5vw,20px);font-weight:700;letter-spacing:-.045em}
+.profile-people b span{font-size:.8em;font-weight:520}
+.profile-people small{font-size:15px;font-weight:550;color:#795b47}
+.profile-people button[aria-pressed=true]{background:linear-gradient(120deg,#4a3c36,#302929);box-shadow:0 4px 10px #52331f22;color:white}
+.profile-people button[aria-pressed=true] small{color:#ffd198}
+.profile-story .doctor{display:grid;grid-template-columns:52% 48%;align-items:stretch;gap:0;background:white;padding:0;margin:24px auto 0;overflow:hidden;border-radius:22px;border:1px solid #fdfaf7;box-shadow:0 7px 25px #53361c10}
+.profile-cover{position:relative;isolation:isolate;min-height:clamp(310px,29vw,372px);background:linear-gradient(115deg,#f6f1ea,#d5d5d2);display:flex;align-items:center}
+[data-physician="kang"] .profile-cover{background:linear-gradient(110deg,#faf3ea,#dccbb5)}
+.profile-cover .portrait{display:block;position:absolute;right:0;top:0;height:100%;width:64%;aspect-ratio:auto;border-radius:0;background:none;mask-image:linear-gradient(to right,transparent,#000 27%)}
+.profile-cover .portrait img{position:absolute;inset:0;max-width:none;width:100%;height:100%;object-fit:cover;object-position:47% 9%}
+[data-physician="park"] .portrait img{width:109%;left:-5%;object-position:50% 10%}
+[data-physician="im"] .portrait img{object-position:50% 10%;width:133%;left:-16.5%}
+[data-physician="kang"] .portrait{width:59%;mask-image:linear-gradient(to right,transparent,#000 21%)}
+.profile-cover .portrait img[src$="kang-profile.png"]{background:none;width:108%;left:-4%;object-position:center top}
+.profile-cover .portrait:focus-visible{outline-offset:-5px}
+.profile-credit{position:relative;padding:24px 0 24px 7%;pointer-events:none}
+.specialist-field{color:#814126;font-size:clamp(14px,1.26vw,18px);font-weight:650;line-height:1.47;letter-spacing:-.05em;max-width:13em;text-wrap:balance}
+.specialist-field::before{content:"";display:block;width:27px;height:2px;margin-bottom:14px;background:#db772d}
+.specialist-name{font-weight:750;font-size:clamp(29px,3.1vw,42px);margin:9px 0 4px;letter-spacing:-.045em;line-height:1.26}
+.specialist-name span{font-size:.57em;font-weight:570}
+.profile-credit p{color:#674f41;font-size:clamp(15px,1.25vw,18px);font-weight:520;margin:0;letter-spacing:-.03em}
+.profile-credit .cv-btn{gap:10px;min-height:40px;padding:5px 16px;border-radius:24px;font-size:15px;border:1px solid #cdbfb1;color:#493529;background:#fffbf6d6;pointer-events:auto;margin-top:22px}
+.specialist-text{padding:clamp(23px,3vw,44px);align-self:center}
+.specialist-text h3{margin:0;color:#513426;line-height:1.46;letter-spacing:-.052em;font-family:ClinicSerif,serif;font-size:clamp(22px,2.12vw,30px);font-weight:650}
+.specialist-text h3 span{display:block}
+.specialist-text p{color:#524b46;font-size:clamp(16px,1.31vw,18px);margin:15px 0 0;line-height:1.73;text-wrap:pretty}
+.specialist-question{display:flex;gap:10px;align-items:center;border-top:1px solid #e9dfd6;margin-top:22px;padding-top:17px;line-height:1.52;font-weight:630;font-size:16px;letter-spacing:-.032em;color:#53382c}
+.specialist-question b{flex:none;white-space:nowrap;color:#aa4d1c;font-size:1.17em}
+.specialist-question svg{color:#9d481f;flex:none;margin-left:auto}
+.profile-team{text-align:center;margin:clamp(34px,4vw,62px) auto 0}
+.profile-team h2{font-size:clamp(21px,2vw,28px);margin:0;letter-spacing:-.046em;font-weight:700;line-height:1.4;text-wrap:balance}
+.profile-team p{color:#67594e;line-height:1.6;margin:10px auto 0;font-size:17px;max-width:640px;text-wrap:balance}
+.profile-next{display:flex;justify-content:center;gap:26px;margin-top:13px}
+.profile-next a{min-height:44px;display:flex;align-items:center;gap:8px;font-size:16px;color:#814622;font-weight:620}
+.profile-next svg{color:#b15b26}
 @media(hover:hover){
- .profile-people button:hover{border-color:#ae642e}
- .profile-next a:hover,.specialist-name .cv-btn:hover,.specialist-question:hover{color:#ba5317}
+ .profile-people button[aria-pressed=false]:hover{background:#ffffff93}
+ .profile-credit .cv-btn:hover{border-color:#a86a3e;background:#fff}
+ .profile-next a:hover,.specialist-question:hover{color:#b6541b}
 }
-@media(prefers-reduced-motion:no-preference){
- #perspectives .doctor{animation:tour-arrive .3s ease-out}
-}
-@media(max-width:880px){
- .profile-story .doctors{width:min(93%,575px)}
- .profile-story .doctor{display:block;margin-top:19px}
- .profile-intro p{max-width:360px}
- .profile-people{gap:9px}
- .profile-people button{grid-template-columns:1fr;text-align:center;border-radius:14px}
- .person-face{min-height:auto;aspect-ratio:1.24;border-radius:13px 13px 0 0;width:100%}
- .person-label{align-items:center;padding:9px 0;gap:1px}
- .person-label b{font-size:clamp(17px,3.2vw,21px)}
- .person-label small{font-size:15px}
- .specialist-banner{min-height:0;aspect-ratio:2.75;align-items:center}
- .specialist-banner::before{background:linear-gradient(90deg,#f8ecdd 43.2%,#f8ecdd00 58%)}
- .goal-photo{width:57%}
- .goal-message{padding:0 5.3%}
- .goal-message span{color:#98461c;font-size:clamp(13px,3.65vw,17px)}
- .goal-message h2{font-size:clamp(15px,4.5vw,26px);line-height:1.35;letter-spacing:-.056em;color:#352922;text-shadow:none}
+@media(prefers-reduced-motion:no-preference){#perspectives .doctor{animation:tour-arrive .32s ease-out}}
+@media(max-width:900px){
+ .profile-story .doctors{width:min(93%,580px)}
+ .profile-story .doctor{display:block;margin-top:16px}
+ .profile-people button{flex-direction:column;gap:3px;padding:9px 3px}
+ .profile-cover{min-height:187px;aspect-ratio:1.75}
+ .profile-credit{padding:0 0 0 6.5%}
+ .profile-cover .portrait{width:61%}
+ .profile-cover .portrait img{object-position:50% 10%}
+ [data-physician="im"] .portrait img{object-position:50% 10%;width:120%;left:-10%}
+ [data-physician="kang"] .portrait{width:56%}
+ .specialist-field{font-size:clamp(13px,3.86vw,19px);max-width:11em}
+ .specialist-name{font-size:clamp(25px,7.55vw,40px)}
+ .profile-credit p{font-size:clamp(13px,3.85vw,19px)}
+ .specialist-text h3{font-size:clamp(20px,5.45vw,27px)}
+ .specialist-text p{font-size:clamp(15px,4.15vw,18px)}
+ .profile-team p{font-size:clamp(14px,4vw,17px)}
 }
 @media(max-width:540px){
- .profile-story{padding:16px 0 22px}
- .profile-intro strong{display:block}
- .profile-intro .profiles-heading{font-size:clamp(21px,6.25vw,31px)}
- .profile-intro .profiles-heading strong{font-size:1.12em}
- .profile-intro p{width:min(99%,375px);margin:7px auto 0;font-size:clamp(13px,3.9vw,17px);line-height:1.5}
- .profile-people{gap:6px;margin-top:14px}
- .person-label{padding:7px 0}
- .person-label b{font-size:clamp(14px,4.1vw,19px)}
- .person-label b span{font-size:.78em}
- .person-label small{font-size:clamp(12px,3.5vw,15px)}
- .profile-story .doctor{border-radius:16px;margin-top:16px}
- .specialist-text{padding:15px 5%}
- .specialist-field{font-size:clamp(13px,3.75vw,16px)}
- .specialist-name{margin:0 0 5px}
- .specialist-name h3{font-size:clamp(21px,6.1vw,29px)}
- .specialist-name .cv-btn{font-size:12px;min-height:33px;padding:4px 9px}
- .specialist-text p{font-size:clamp(14px,4.1vw,17px);line-height:1.6}
- .specialist-question{margin-top:12px;padding-top:11px;font-size:clamp(13px,3.87vw,16px);gap:6px}
- .profile-next{gap:6px;justify-content:space-around;margin-top:10px}
+ .profile-story{padding:22px 0 24px}
+ .profile-intro .profiles-heading{font-size:clamp(20px,6.65vw,31px);line-height:1.31;letter-spacing:-.055em}
+ .profile-intro p{font-size:clamp(13px,3.91vw,18px);margin-top:9px}
+ .profile-people{margin-top:18px;padding:3px;border-radius:13px}
+ .profile-people button{min-height:52px;gap:3px;border-radius:10px;padding:7px 0;white-space:nowrap}
+ .profile-people b{font-size:clamp(14px,4.24vw,19px)}
+ .profile-people b span{font-size:.77em}
+ .profile-people small{font-size:clamp(12px,3.55vw,15px)}
+ .profile-story .doctor{margin-top:13px;border-radius:17px}
+ .profile-credit{padding-left:5.8%}
+ .specialist-field::before{margin-bottom:9px;width:20px}
+ .specialist-field{max-width:10em}
+ [data-physician="kang"] .specialist-field{max-width:8.8em;text-wrap:initial}
+ .specialist-name{margin:5px 0 2px}
+ .profile-credit .cv-btn{min-height:34px;padding:5px 11px;gap:6px;font-size:clamp(12px,3.52vw,15px);margin-top:14px}
+ .specialist-text{padding:18px 5.8%}
+ .specialist-text h3{line-height:1.38}
+ .specialist-text p{margin-top:9px;line-height:1.63;letter-spacing:-.033em}
+ .specialist-question{margin-top:14px;padding-top:12px;font-size:clamp(14px,3.95vw,17px);gap:7px;text-wrap:pretty}
+ .profile-team{margin-top:30px;max-width:95%}
+ .profile-team h2{font-size:clamp(18px,5.6vw,23px)}
+ .profile-team p{margin-top:8px}
+ .profile-next{margin-top:7px;gap:15px}
  .profile-next a{font-size:clamp(13px,3.6vw,16px);gap:4px}
  .profile-next svg{width:16px}
 }

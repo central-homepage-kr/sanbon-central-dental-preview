@@ -115,41 +115,44 @@ let selectedDoctor=profileOrder[0];
 function profilePerspectives(){
  const index=docs.findIndex(d=>d[0]===selectedDoctor);
  const [id,name,position,job,specialty]=docs[index];
- const {title,photo,headline,description,question,target}=data.doctorStories[id];
- return `<article class="doctor">
-    <div class="specialist-banner">
-     <div class="goal-photo" data-scene="${photo}" aria-hidden="true"></div>
-     <div class="goal-message"><span>${title}</span><h2>${headline[0]}<br>${headline[1]}</h2></div>
+ const {headline,description,question,target}=data.doctorStories[id];
+ return `<article class="doctor" data-physician="${id}">
+    <div class="profile-cover">
+     <button class="portrait" type="button" aria-label="${name} ${position} 약력 보기" data-profile="${index}" aria-haspopup="dialog">${pic(id,'','',false)}</button>
+     <div class="profile-credit">
+      <div class="specialist-field">${specialty}</div>
+      <h2 class="specialist-name">${name} <span>${position}</span></h2>
+      <p>${job}</p>
+      <button type="button" class="cv-btn" data-profile="${index}" aria-haspopup="dialog">전체 약력 보기 ${icon('plus',15)}</button>
+     </div>
     </div>
     <div class="specialist-text">
-     <div class="specialist-field">${specialty}</div>
-     <div class="specialist-name">
-      <h3>${name} <span>${position}</span></h3>
-      <button type="button" class="cv-btn" aria-label="${name} ${job} 전체 약력 보기" data-profile="${index}" aria-haspopup="dialog">전체 약력 보기 ${icon('plus',15)}</button>
-     </div>
-     <p>${description}</p>
-     <a class="specialist-question" href="#${target}"><b aria-hidden="true">Q.</b><span>${question}</span>${icon('right',18)}</a>
+      <h3><span>${headline[0]}</span> <span>${headline[1]}</span></h3>
+      <p>${description}</p>
+      <a class="specialist-question" href="#${target}"><b aria-hidden="true">Q.</b><span>${question}</span>${icon('right',18)}</a>
     </div>
   </article>`;
 }
 function doctors(){
- const {heading,intro}=data.profileIntro;
+ const {heading,intro,closing,team}=data.profileIntro;
  return `<section class="profile-story" aria-label="의료진 소개"><div class="wrap doctors">
    <div class="profile-intro">
-    <h1 class="profiles-heading">${heading[0]} <strong>${heading[1]}</strong></h1>
+    <h1 class="profiles-heading"><span>${heading[0]}</span> <strong>${heading[1]}</strong></h1>
     <p>${intro}</p>
    </div>
    <div class="profile-people" role="group" aria-label="원장별 전문 분야 보기">
     ${profileOrder.map(id=>{
       const [name,position]=byDoctor[id];
       return `<button type="button" data-person="${id}" aria-pressed="${selectedDoctor===id}" aria-controls="perspectives">
-       <span class="person-face">${pic(id,'','',false)}</span>
-       <span class="person-label"><b>${name} <span>${position}</span></b><small>${data.doctorStories[id].field}</small></span>
+       <b>${name} <span>${position}</span></b><small>${data.doctorStories[id].field}</small>
       </button>`;
     }).join('')}
    </div>
    <div id="perspectives" aria-live="polite">${profilePerspectives()}</div>
-   <div class="profile-next"><a href="#doctors">증상별 담당의 찾기 ${icon('right',18)}</a><a href="#centers">전문센터 둘러보기 ${icon('right',18)}</a></div>
+   <div class="profile-team">
+     <h2>${closing}</h2><p>${team}</p>
+     <div class="profile-next"><a href="#doctors">증상별 담당의 찾기 ${icon('right',18)}</a><a href="#centers">전문센터 둘러보기 ${icon('right',18)}</a></div>
+   </div>
   </div></section>`;
 }
 // Each photo opens a patient question from the published treatment guide.
