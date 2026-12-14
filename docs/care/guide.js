@@ -467,11 +467,10 @@ function faq(k){
  return `<section id="faq" class="question-section${feature?' has-specialty-link':''}" data-layout="${questions[k].layout}" data-presentation="${statements.has(k)?'statement':'question'}" aria-labelledby="qaTitle" data-service="${k}">
    <div class="clinic-questions">
      ${feature}
-     <h1 id="qaTitle">${opening}</h1>
+     <h1 id="qaTitle">${opening}${k==='decay'?cavityScale():''}</h1>
      ${questionGarden(k,processGroups)}
      ${action}
    </div>
-   ${k==='decay'?'<button type="button" class="caries-lens" aria-pressed="false" aria-label="왼쪽 위 어금니 충치 확대" aria-description="기본 두 배로 보이며 누르면 세 배로 확대합니다. 다시 누르면 원래 배율로 돌아옵니다."><span class="caries-grip" aria-hidden="true"></span></button>':''}
  </section>`
 }
 // Each WebP contains three rows of square scenes. Align a cell's center
@@ -1816,35 +1815,102 @@ function processSpecialist(info){
   </div>
  </aside>`
 }
+function cavityScale(){
+ const stages=['surface','dentin','deep']
+ return `<span class="cavity-scale" role="img" aria-label="충치가 치아 표면에서 신경 가까이 깊어진 모습">
+  ${studyDrawing('depth-strip',stages,true)}
+  ${stages.map(stage=>`<svg viewBox="230 46 345 416" fill="none" aria-hidden="true" focusable="false"><use href="#jaw-depth-strip-step-${stage}"/></svg>`).join('')}
+ </span>`
+}
+function filmTime(seconds){
+ const n=Math.floor(seconds)
+ return Math.floor(n/60)+':'+String(n%60).padStart(2,'0')
+}
 function processSection(k){
  if(!flow[k])return ''
- const groups=flow[k]
- const info=data.processInfo?.[k]
- const artNames=[...new Set(groups.flatMap(([,steps])=>steps.filter(([, ,brief])=>!brief?.photo).map(([, ,brief])=>brief?.art||'record')))]
- const defs=artNames.length?studyDrawing('process',artNames,true):''
- const step=([name,desc,brief],i)=>{
-  const {photo,art='record',title=name,summary=''}=brief||{}
-  const compact=['surface','resin','deep','canals','crown','anaesthetic','pulp','root'].includes(art)
-  const view=compact?'161 50 490 441':'0 0 800 530'
-  return `<li><details class="step">
-    <summary>
-     ${photo?scenePhoto(photo,'step-image'):`<span class="step-image"><svg viewBox="${view}" fill="none" aria-hidden="true" focusable="false"><use href="#jaw-process-step-${art}"/></svg></span>`}
-     <span class="step-body">
-      <span class="step-heading"><span class="step-no">${String(i+1).padStart(2,'0')}</span><strong>${title}</strong>${icon('plus',17)}</span>
-      <span class="step-copy">${summary}</span>
-     </span>
-    </summary>
-    <div class="step-full">${bodyText(desc)}${depthExamples(brief?.depthExamples)}</div>
-   </details></li>`
- }
- return `<div id="process" class="care-path">${defs}${groups.map(([title,steps],j)=>`
-   <section class="wrap path-group" aria-labelledby="path-${j}">
-    <h2 id="path-${j}">${info?.clinic?`<span class="process-clinic">${info.clinic}</span> `:''}${title}</h2>
-    ${processSpecialist(info?.specialists?.[j])}
-    <ol class="path-list steps-${steps.length}">${steps.map(step).join('')}</ol>
-   </section>`).join('')}
-   <p class="wrap photo-note">치료 과정 이미지는 이해를 돕기 위해 AI로 만든 예시입니다.</p></div>`
+ const info=data.processInfo[k]
+ const step=([name,desc,brief],i)=>`<li>
+  <details class="journey-step${brief.point?' spotlight':''}">
+   <summary>
+    <span class="journey-num">${String(i+1).padStart(2,'0')}</span>
+    <span class="journey-title">
+     ${brief.point?'<span class="clinic-point">산본중심 포인트</span>':''}
+     <strong>${brief.title||name}</strong>
+    </span>
+    ${icon('plus',20)}
+    ${brief.point?`<span class="journey-copy">${brief.summary}</span>`:''}
+   </summary>
+   <div class="journey-detail">${bodyText(desc)}${depthExamples(brief.depthExamples)}</div>
+  </details>
+ </li>`
+ return `<div id="process" class="journeys">${flow[k].map(([title,steps],j)=>{
+  const group=info.groups[j]
+  const seconds=steps.reduce((sum,[,,brief])=>sum+brief.seconds,0)
+  return `<section class="wrap journey" id="path-${j}" aria-labelledby="journey-title-${j}">
+   <div class="journey-intro">
+    <h2 id="journey-title-${j}"><span class="journey-brand"><img src="../assets/imgGroup2.svg" alt="" width="19" height="20">${info.clinic}</span> ${title}</h2>
+    <p>${group.lead}</p>
+    <button class="journey-play" type="button" data-film="${j}" aria-haspopup="dialog" aria-label="${title} 영상 보기, ${seconds}초">
+     ${scenePhoto(group.cover,'journey-cover')}
+     <span class="play-mark"><svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true"><path d="M6 4.9Q6 2 8.6 3.5L20 10.3Q22.4 12 20 13.7L8.6 20.5Q6 22 6 19.1Z"/></svg></span>
+     <span class="play-copy"><strong>${k==='implant'&&j===1?'다섯 가지 기준 보기':k==='jaw'?'치료 방법 보기':'전체 과정 보기'}</strong><span>영상&nbsp; · &nbsp;${filmTime(seconds)}</span></span>
+     <small>AI 예시</small>
+    </button>
+    ${processSpecialist(info.specialists?.[j])}
+   </div>
+   <ol class="journey-steps">${steps.map(step).join('')}</ol>
+  </section>`
+ }).join('')}</div>`
 }
+function playProcess(k,j){
+ const [title,steps]=flow[k][j]
+ const src='assets/films/'+data.processInfo[k].groups[j].movie+'.mp4'
+ const total=steps.reduce((sum,[,,brief])=>sum+brief.seconds,0)
+ showModal(title,`<video controls muted playsinline webkit-playsinline aria-label="${title} 설명 자막 영상" src="${src}"></video>
+  <div class="film-controls" hidden>
+   <button type="button" aria-label="재생"></button>
+   <input type="range" min="0" max="${total}" value="0" step="0.1" aria-label="재생 위치">
+   <span><span class="elapsed">0:00</span> / ${filmTime(total)}</span>
+  </div>
+  <p class="film-note">이해를 돕기 위해 AI로 만든 예시 영상입니다.</p>
+  <p class="film-fallback" hidden>재생이 어려우면 <a href="${src}">영상 파일 열기</a>를 눌러 주세요.</p>`,'film-dialog')
+ const video=modal.querySelector('video')
+ const controls=modal.querySelector('.film-controls')
+ const button=controls.querySelector('button')
+ const range=controls.querySelector('input')
+ const elapsed=controls.querySelector('.elapsed')
+ function update(){
+  button.setAttribute('aria-label',video.ended?'다시 재생':video.paused?'재생':'일시 정지')
+  button.classList.toggle('is-playing',!video.paused)
+ }
+ function toggle(){
+  if(video.paused)video.play().catch(update)
+  else video.pause()
+ }
+ video.onplay=video.onpause=video.onended=update
+ video.onclick=button.onclick=toggle
+ video.ontimeupdate=()=>{
+  range.value=video.currentTime
+  range.setAttribute('aria-valuetext',Math.floor(video.currentTime)+'초')
+  elapsed.textContent=filmTime(video.currentTime)
+ }
+ video.onerror=()=>{
+  controls.hidden=true
+  video.hidden=true
+  modal.querySelector('.film-fallback').hidden=false
+ }
+ range.oninput=()=>{video.currentTime=Number(range.value)}
+ modal.addEventListener('close',()=>{
+  video.onerror=null
+  video.pause()
+  video.removeAttribute('src')
+  video.load()
+ },{once:true})
+ video.controls=false
+ controls.hidden=false
+ video.play().catch(update)
+}
+
 function additional(k){
  if(k==='gum')return gumStages();
  if(k==='jaw')return `<div class="wrap section"><h2>증상별로 살펴보는 턱관절</h2><div class="specials">${jaw.map(([t,sym,,desc])=>`<article><h3>${t}</h3><strong>${sym.replaceAll(' / ',' · ')}</strong><p>${desc}</p></article>`).join('')}</div></div>`;
@@ -1903,8 +1969,6 @@ function render(){
  main.classList.toggle('q-page',!!qa[k]||k==='guide'||k==='profiles');main.innerHTML=heading(k)+(special[k]||treatment)(k)+contact(k);
  watchMobility()
  if(k==='veneer')startCeramicDemo()
- const lens=main.querySelector('.caries-lens')
- if(lens)lens.onclick=()=>lens.setAttribute('aria-pressed',String(lens.getAttribute('aria-pressed')!=='true'))
  window.scrollTo({top:0,left:0,behavior:'instant'});main.focus({preventScroll:true});
  const active=$('.sub-inner [aria-current]');
  if(active && active.parentElement.scrollWidth>active.parentElement.clientWidth)active.parentElement.scrollLeft=active.offsetLeft-(active.parentElement.clientWidth-active.offsetWidth)/2;
@@ -1928,6 +1992,7 @@ document.addEventListener('click',e=>{
  }
  const b=e.target.closest('button');if(!b)return;
  const d=b.dataset;
+ if('film' in d){playProcess(current,Number(d.film));return}
  if('implantToggle' in d){b.setAttribute('aria-expanded',String(b.getAttribute('aria-expanded')!=='true'));return}
  if('readerSize' in d){resizeReader(b);return}
  if('diagramRef' in d){showDiagram(b);return}
