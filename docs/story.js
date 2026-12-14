@@ -19,7 +19,7 @@
   headerNav.id = "clinic-navigation";
   menuToggle.type = "button";
   menuToggle.className = "specialty-menu-toggle";
-  menuToggle.textContent = "메뉴";
+  menuToggle.setAttribute("aria-label", "진료 메뉴 열기");
   menuToggle.setAttribute("aria-controls", headerNav.id);
   const setMenu = (open) => menuToggle.setAttribute("aria-expanded", String(open));
   setMenu(false);
@@ -419,7 +419,7 @@
     const spaceOnScreen = y >= metrics.space.top && y < metrics.space.top + metrics.space.height - 90;
     const lightIntro = staticStory ? y >= metrics.philosophy.top - 80 : p > 0.265;
     const overSpecialties = y < metrics.intro.top - metrics.headerHeight;
-    if (!overSpecialties && menuToggle.getAttribute("aria-expanded") === "true") setMenu(false);
+    if (!matchMedia("(max-width: 700px)").matches && !overSpecialties && menuToggle.getAttribute("aria-expanded") === "true") setMenu(false);
     header.classList.toggle("over-specialties", overSpecialties);
     header.classList.toggle("is-light", !overSpecialties && !docked && lightIntro && !(spaceOnScreen && (videoAlpha > 0.5 || textAlpha > 0.5)));
     if (!visible && !docked) manualStart = false;

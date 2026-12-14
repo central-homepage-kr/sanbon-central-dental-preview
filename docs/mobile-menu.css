@@ -1,0 +1,135 @@
+.finder-toggle {display:none}
+@media(max-width:700px) {
+  .story-header .finder-toggle {
+    color:white;display:grid;place-items:center;width:44px;height:44px;flex:none;
+    border-radius:50%;order:3;margin:0 -9px 0 -5px;
+  }
+  .story-header .finder-toggle svg {width:24px;height:24px;stroke-width:1.8}
+  .story-header .finder-toggle:active {background:#ffffff1c}
+  .story-header .specialty-menu-toggle::before {content:"";display:block;width:20px;height:2px;background:currentColor;box-shadow:0 -6px,0 6px}
+  .story-header .story-header-design header.f12 {gap:8px;padding:0 clamp(12px,4vw,24px)}
+  .story-header .story-header-design .f14 {flex:none}
+  .story-header .story-header-design p.f37 {white-space:nowrap;flex:none;letter-spacing:-.03em}
+}
+@media(max-width:295px){
+  .story-header .story-header-design header.f12 .f14 {zoom:.65}
+  .story-header .story-header-design header.f12 p.f37 {font-size:10px}
+}
+@media(max-width:259px){.story-header .story-header-design header.f12 p.f37{display:none}}
+html:has(#clinic-finder[open]) {overflow:hidden}
+#clinic-finder {
+  --pad:clamp(16px,5vw,28px);width:min(100%,468px);height:100dvh;max-height:none;
+  max-width:100%;inset:0 0 0 auto;margin:0;padding:0;color:#fff;
+  background:var(--clinic-gradient);font:400 16px/1.4 Pretendard,sans-serif;
+  letter-spacing:-.025em;color-scheme:dark;
+}
+#clinic-finder::backdrop {background:#1814159c;backdrop-filter:blur(5px)}
+#clinic-finder[open] {display:grid;grid-template-rows:auto auto minmax(0,1fr) auto}
+#clinic-finder [hidden] {display:none}
+#clinic-finder :focus-visible {outline:2px solid #ffb455;outline-offset:1px}
+.finder-top, .finder-actions,.finder-heading,.finder-links,.finder-account,.finder-search {display:flex;align-items:center}
+.finder-top {justify-content:space-between;padding:calc(6px + env(safe-area-inset-top)) var(--pad) 6px}
+.finder-top button {display:grid;place-items:center;width:44px;height:44px;margin-right:-9px}
+.finder-top svg {width:25px;height:25px}
+.finder-search {
+  margin:5px var(--pad) 10px;gap:10px;background:#ffffff0e;
+  padding:0 14px;border:1px solid #fff4e939;border-radius:12px;color:#e8dfd8
+}
+.finder-search svg {flex:none}
+.finder-search:focus-within, #clinic-finder:has(.finder-examples:not([hidden])) .finder-search {border-color:var(--clinic-orange)}
+.finder-search input {width:100%;min-width:0;height:44px;background:none;color:white;letter-spacing:-.02em;padding:0}
+#clinic-finder .finder-search input:focus-visible {outline:none}
+.finder-search input::placeholder {color:#d9d0ca;font-size:14px}
+.finder-scroll {padding:0 var(--pad);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.finder-scroll section {padding:9px 0 12px;border-bottom:1px solid #fff4e922}
+.finder-heading {min-height:36px;font-weight:600;font-size:17px;gap:10px}
+.finder-heading svg:first-child {color:#ffac46}
+.finder-heading svg:last-child {width:16px;margin-left:auto;opacity:.65}
+.finder-links {flex-wrap:wrap;gap:0 18px;margin-left:31px}
+.finder-links a {display:flex;align-items:center;min-height:33px;position:relative;color:#eee5df;font-size:14px;white-space:nowrap}
+.finder-links a:hover,.finder-heading:hover,.finder-links a:active {color:#ffd095}
+.finder-account {gap:20px;justify-content:center;font-size:13px;color:#d6cdc6;padding:17px 0}
+.finder-empty {padding:42px 0;text-align:center;color:#f8efe7;line-height:1.7}
+.finder-actions {
+  gap:10px;padding:12px var(--pad) calc(12px + env(safe-area-inset-bottom));
+  border-top:1px solid #fff4e926;background:#2c2929;
+}
+.finder-actions a {display:flex;align-items:center;justify-content:center;gap:7px;min-height:46px;
+  border:1px solid #f1e6dc55;border-radius:12px;font-size:15px;font-weight:600;flex:1}
+.finder-actions a:last-child {background:#03c75a;color:#fff;border-color:transparent;flex:1.25;font-weight:700}
+.finder-actions a:last-child:hover,.reservations .primary.naver-booking:hover {background:#00ad50}
+.naver-n,.reservations .primary.naver-booking::before {content:'';width:1em;height:1em;flex:none;display:inline-block;background:currentColor;clip-path:polygon(0 0,33% 0,67% 50%,67% 0,100% 0,100% 100%,67% 100%,33% 50%,33% 100%,0 100%)}
+.reservations .primary.naver-booking {background:#03c75a;color:white;border-color:transparent;display:inline-flex;align-items:center;justify-content:center;gap:7px;font-weight:700}
+.finder-actions svg {width:18px;height:18px}
+@media(max-width:355px) {
+  .finder-links {margin-left:0;column-gap:14px}
+  .finder-actions a {font-size:14px;gap:5px}
+}
+@media(max-height:480px) {
+  #clinic-finder[open]{display:block;overflow:auto;overscroll-behavior:contain}
+  .finder-top {position:sticky;top:0;background:var(--charcoal);z-index:1}
+}
+@media(prefers-reduced-motion:no-preference) {
+  #clinic-finder[open] {animation:finder-enter .22s ease-out}
+  @keyframes finder-enter {from{opacity:.3;transform:translateY(-12px)}}
+}
+#clinic-finder {border-radius:0;border:0;text-align:left}
+#clinic-finder .finder-scroll nav {display:block}
+#clinic-finder .finder-scroll [hidden], #clinic-finder .finder-scroll nav[hidden] {display:none}
+#clinic-finder .finder-scroll section {position:static;width:auto;height:auto}
+#clinic-finder a,#clinic-finder button {cursor:pointer}
+#clinic-finder button {color:white;background:none;border:0;padding:0;letter-spacing:inherit}
+#clinic-finder svg {flex-shrink:0}
+#clinic-finder .finder-top button {display:grid;place-items:center;gap:0}
+#clinic-finder .finder-search input {border:0;outline:0;font:400 16px/1.35 Pretendard,sans-serif}
+#clinic-finder .finder-heading {display:flex}
+.finder-status {color:#ffcb91;margin:14px 0 4px;font-size:14px}
+.finder-results a {display:grid;align-items:center;grid-template-columns:1fr auto;gap:4px 10px;padding:14px 2px;border-bottom:1px solid #ffffff28;font-size:17px;font-weight:600;text-align:left}
+.finder-results a:hover {color:#ffca88}
+.finder-results small {font-size:13px;font-weight:400;color:#e0d6ce;grid-column:1}
+.finder-results svg {grid-column:2;grid-row:1/3;color:#ffad48;width:16px}
+.finder-examples {display:flex;gap:7px;flex-wrap:wrap;padding:6px 0 15px;border-bottom:1px solid #ffffff20}
+#clinic-finder .finder-examples button {font-size:13px;background:#ffffff0d;color:#ffdbaf;border:1px solid #ffdab947;border-radius:20px;padding:8px 11px;font-weight:400}
+#clinic-finder .finder-examples button:hover {background:#ffffff1f}
+.symptom-search, #header .tools .symptom-search {
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;color:#fff;
+  min-height:38px;padding:0 12px;border:1px solid #ffffff45;
+  background:#ffffff0b;border-radius:99px;white-space:nowrap;
+  font:500 15px/1.1 Pretendard,sans-serif;letter-spacing:-.02em;cursor:pointer
+}
+.symptom-search svg {width:18px;height:18px;color:#ffb256}
+.symptom-search:hover, #header .tools .symptom-search:hover {background:#ffffff20}
+.f12 .symptom-search {position:absolute;left:1525px;top:21px}
+.pre-main .symptom-search {position:absolute;right:clamp(14px,4vw,65px);top:calc(env(safe-area-inset-top) + clamp(12px,3vh,32px));z-index:6;background:#342f2ece}
+#header .tools {gap:clamp(8px,1vw,15px)}
+#header .tools .symptom-search {font-size:14px;gap:4px;padding:0 9px}
+#header .tools:has(.symptom-search) .book svg {display:none}
+@media(min-width:981px) and (max-width:1390px) {
+  #header .tools .symptom-search span {display:none}
+  #header .tools .symptom-search {min-width:36px;padding:0}
+}
+@media(max-width:700px) {
+  .story-header header.f12:has(.finder-toggle) p.f37 {display:none}
+  .story-header header.f12 .symptom-search {position:static;font-size:13px;min-height:33px;padding:0 10px;gap:5px}
+  .story-header header.f12 .symptom-search svg {width:16px;height:16px}
+  .pre-main .symptom-search {font-size:13px}
+}
+@media(max-width:390px) {
+  #header .tools .symptom-search {font-size:13px;gap:4px;padding:0 8px;min-height:34px}
+  #header .tools .book {font-size:13px}
+  #header .tools {gap:7px}
+  #header .bar {width:calc(100% - 24px)}
+  #header .clinic-mark {width:clamp(96px,32vw,123px)}
+}
+@media(max-width:349px) {
+  #header .tools .book {font-size:0;gap:0;width:30px}
+  #header .tools:has(.symptom-search) .book svg {display:block;width:19px}
+  #header .tools {gap:3px}
+}
+@media(max-width:279px) {
+  #header .tools .symptom-search span, .story-header header.f12 .symptom-search span {display:none}
+}
+@media(orientation:portrait) {
+  .pre-main.is-film.film-playing .pre-main-media {background:var(--clinic-gradient)}
+  .pre-main.is-film.film-playing .pre-main-media video {object-fit:contain;background:transparent}
+}

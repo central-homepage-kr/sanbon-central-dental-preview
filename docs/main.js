@@ -150,7 +150,9 @@ function showDetail(heading, copy, url, sourceDocument = null) {
   body.textContent = copy;
   destination.href = url || live;
   destination.textContent = sourceDocument?.linkLabel || ((url || "").startsWith("tel:") ? "전화 문의하기" : "현재 홈페이지에서 보기 ↗");
-  dialog.classList.toggle("source-document", !!sourceDocument);
+  destination.target = destination.hash === '#profiles' || destination.hash === '#centers' ? '_self' : '_blank';
+ if (destination.target === '_self') destination.textContent = destination.hash === '#profiles' ? '의료진 소개 보기' : '전문센터 소개 보기';
+ dialog.classList.toggle("source-document", !!sourceDocument);
   dialogSource.hidden = !sourceDocument;
   dialogSource.textContent = sourceDocument?.source || "";
   for (const name of ["aria-label", "aria-labelledby"]) body.removeAttribute(name);
@@ -194,7 +196,7 @@ function labelDoctorButtons() {
 }
 labelDoctorButtons();
 doctorButtons.forEach((b) => b.onclick = () => {
-  showDetail(...doctorDetails(b), live + "/sub/story.php");
+  showDetail(...doctorDetails(b), "care/?v=b#profiles");
   dialog.dataset.doctorId = b.dataset.doctor;
 });
 document.addEventListener("doctor-preview-change", () => {
@@ -207,7 +209,7 @@ document.addEventListener("doctor-preview-change", () => {
     body.textContent = copy;
   }
 });
-document.querySelectorAll("[data-center]").forEach((b) => b.onclick = () => showDetail(b.dataset.center, b.dataset.center === "수술센터" ? "어려운 치료가 필요해져도 독립된 수술실과 수술 준비 공간을 갖춰 임플란트와 복잡한 수술까지 이어서 진료합니다." : "치료 계획부터 사후관리까지, 한곳에서 이어지는 진료.\n각 분야의 전문의가 치료의 과정과 그 이후를 함께 생각합니다.", live + "/sub/story.php"));
+document.querySelectorAll("[data-center]").forEach((b) => b.onclick = () => showDetail(b.dataset.center, b.dataset.center === "수술센터" ? "어려운 치료가 필요해져도 독립된 수술실과 수술 준비 공간을 갖춰 임플란트와 복잡한 수술까지 이어서 진료합니다." : "치료 계획부터 사후관리까지, 한곳에서 이어지는 진료.\n각 분야의 전문의가 치료의 과정과 그 이후를 함께 생각합니다.", "care/?v=b#centers"));
 const details = { guarantee: ["안심보증시스템", "자세한 보증 안내는 치과로 문의해 주세요.", "tel:050713692882"], privacy: ["개인정보처리방침", "개인정보처리방침은 현재 홈페이지에서 확인하실 수 있습니다.", live], fees: ["비급여 안내", "비급여 진료비는 치과에 문의하여 확인해 주세요.", "tel:050713692882"] };
 document.querySelectorAll("[data-dialog]").forEach((b) => b.onclick = () => {
   const source = window.clinicFooterContent?.[b.dataset.dialog];
