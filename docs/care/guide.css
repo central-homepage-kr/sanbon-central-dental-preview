@@ -2445,11 +2445,11 @@ img[src$="kang-profile.png"]{background:radial-gradient(ellipse at 30% 32%,#f0e6
 }
 .cavity-brand img{display:block;flex:none}
 .cavity-brand span{color:#d4b497}
-.cavity-heading h2{
+.cavity-heading h1{
  font-size:clamp(24px,2.31vw,34px);color:white;line-height:1.32;
  font-weight:700;letter-spacing:-.047em;margin-top:14px;text-wrap:balance;
 }
-.cavity-heading h2 span{display:block}
+.cavity-heading h1 span{display:block}
 .cavity-heading em{font-style:normal;color:#ffb553}
 .cavity-staff{display:grid;grid-template-columns:clamp(56px,5.1vw,76px) minmax(0,1fr);align-items:center;gap:16px;padding:22px}
 .cavity-staff .cavity-photo{
@@ -2496,7 +2496,7 @@ img[src$="kang-profile.png"]{background:radial-gradient(ellipse at 30% 32%,#f0e6
 }
 #sbc-watch{--notch:calc((100% - 2 * var(--pick-gap)) / 6)}
 #sbc-test{--notch:calc(100% - (100% - 2 * var(--pick-gap)) / 6)}
-.cavity-answer h3{color:var(--c-ink);font-size:clamp(21px,1.72vw,25px);font-weight:700;line-height:1.38;letter-spacing:-.04em;text-wrap:balance}
+.cavity-answer h2{color:var(--c-ink);font-size:clamp(21px,1.72vw,25px);font-weight:700;line-height:1.38;letter-spacing:-.04em;text-wrap:balance}
 .cavity-answer p{color:#36393f;line-height:1.59;font-size:clamp(16px,1.34vw,19px);margin-top:8px;text-wrap:pretty}
 .cavity-answer .cavity-after{border-top:1px solid var(--c-line);padding-top:14px;margin-top:17px}
 .cavity-after b{color:var(--c-brown);font-weight:700;margin-right:.18em}
@@ -2516,9 +2516,9 @@ img[src$="kang-profile.png"]{background:radial-gradient(ellipse at 30% 32%,#f0e6
 .cavity-extra summary::-webkit-details-marker{display:none}
 .cavity-extra[open] summary svg{transform:rotate(45deg)}
 .cavity-extra div{padding:14px 16px;border-radius:12px;background:#f3f5f7}
-.cavity-extra h4{font-size:16px;margin:0;font-weight:700;line-height:1.5}
+.cavity-extra h3{font-size:16px;margin:0;font-weight:700;line-height:1.5}
 .cavity-extra div p{font-size:15px;margin-top:4px}
-.cavity-extra p+h4{margin-top:12px}
+.cavity-extra p+h3{margin-top:12px}
 .cavity-answer:has(.cavity-extra:not([open])){padding-bottom:9px}
 .cavity-nerve{
  background:#342d2c;color:white;margin-top:18px;border-radius:11px;font-weight:600;
@@ -2533,7 +2533,7 @@ img[src$="kang-profile.png"]{background:radial-gradient(ellipse at 30% 32%,#f0e6
  .cavity-layout{width:min(600px,93%);grid-template-columns:minmax(0,1fr);gap:15px;padding-block:20px 24px}
  .cavity-prompt,.cavity-answer{border-radius:16px}
  .cavity-heading{padding:18px 6% 19px}
- .cavity-heading h2{font-size:clamp(23px,6.55vw,31px);line-height:1.29;margin-top:9px}
+ .cavity-heading h1{font-size:clamp(23px,6.55vw,31px);line-height:1.29;margin-top:9px}
  .cavity-brand{font-size:14px;gap:5px}
  .cavity-brand img{width:15px;height:16px}
  .cavity-staff{grid-template-columns:clamp(48px,14vw,64px) minmax(0,1fr);padding:15px 5%;gap:12px}
@@ -2546,7 +2546,7 @@ img[src$="kang-profile.png"]{background:radial-gradient(ellipse at 30% 32%,#f0e6
  .cavity-pick>svg{width:68%;max-width:82px}
  .cavity-tick{width:18px;height:18px;top:6px;right:6px}
  .cavity-answer{margin-top:14px;padding:clamp(15px,4.6vw,23px)}
- .cavity-answer h3{font-size:clamp(19px,5.2vw,23px)}
+ .cavity-answer h2{font-size:clamp(19px,5.2vw,23px)}
  .cavity-answer p{font-size:clamp(15px,4.22vw,18px);line-height:1.52;margin-top:6px}
  .cavity-sequence{grid-template-columns:minmax(0,1fr) 13px minmax(0,1fr) 13px minmax(0,1fr);gap:2px;margin-top:15px}
  .cavity-sequence figure{gap:6px}

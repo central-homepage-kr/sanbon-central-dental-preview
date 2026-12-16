@@ -1,4 +1,4 @@
-import { mountGuide } from './guide.js?v=47';
+import { mountGuide } from './guide.js?v=48';
 
 const home = new URLSearchParams(location.search).get('v') === 'a' ? '../a/' : '../';
 
@@ -6,7 +6,7 @@ const home = new URLSearchParams(location.search).get('v') === 'a' ? '../a/' : '
 // with the same two objects and keep its editing routes separate.
 async function loadContent() {
   const read = async name => {
-    const response = await fetch('./' + name + '.json?v=47', { cache: 'no-cache' });
+    const response = await fetch('./' + name + '.json?v=48', { cache: 'no-cache' });
     if (!response.ok) throw new Error(name + ' ' + response.status);
     const result = await response.json();
     if (result.schema !== 1) throw new Error('Unsupported content format');

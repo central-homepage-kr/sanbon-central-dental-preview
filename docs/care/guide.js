@@ -454,7 +454,7 @@ function specialtyButton(link){
  return askTarget(link.index,'specialty-link',
   `${specialtyMark}<span>${dept} 특화진료</span><span class="specialty-topic">${link.topic}</span>${icon('right',18)}`)
 }
-function faq(k){
+function faq(k,headingTag='h1'){
  const {top,cta,heading,specialtyLink}=questions[k]
  const feature=specialtyButton(specialtyLink)
  const name=heading?.lead ?? topic(k).replaceAll(' · ','·')
@@ -467,7 +467,7 @@ function faq(k){
  return `<section id="faq" class="question-section${feature?' has-specialty-link':''}" data-layout="${questions[k].layout}" data-presentation="${statements.has(k)?'statement':'question'}" aria-labelledby="qaTitle" data-service="${k}">
    <div class="clinic-questions">
      ${feature}
-     <h1 id="qaTitle">${opening}${k==='decay'?cavityScale():''}</h1>
+     <${headingTag} id="qaTitle">${opening}${k==='decay'?cavityScale():''}</${headingTag}>
      ${questionGarden(k,processGroups)}
      ${action}
    </div>
@@ -1868,24 +1868,24 @@ function cavityConsultation(info,steps){
  const panel=key=>{
   const item=q[key]
   return `<section class="cavity-answer" id="sbc-${key}" aria-labelledby="sbc-title-${key}" ${key==='repair'?'':'hidden'}>
-    <h3 id="sbc-title-${key}">${item.title}</h3>
+    <h2 id="sbc-title-${key}">${item.title}</h2>
     <p>${item.body}</p>
     ${key==='repair'?figures(['mid','hole','restored'],item.captions):''}
     <p class="cavity-after"><b>${item.follow}</b> ${item.next}</p>
     ${key==='test'?`<button type="button" class="cavity-nerve" data-jump="path-1">${item.action} ${icon('chevron',18)}</button>`:''}
     ${key==='repair'?`<details class="cavity-extra">
       <summary>${item.more}${icon('plus',17)}</summary>
-      <div>${[steps[2],steps[3]].map(([name,desc])=>`<h4>${name}</h4>${bodyText(desc)}`).join('')}</div>
+      <div>${[steps[2],steps[3]].map(([name,desc])=>`<h3>${name}</h3>${bodyText(desc)}`).join('')}</div>
      </details>`:''}
    </section>`
  }
- return `<section class="cavity-consult" id="path-0" aria-labelledby="journey-title-0">
+ return `<section class="cavity-consult" id="cavity-consult" aria-labelledby="cavity-title">
   ${consultationDefs()}
   <div class="wrap cavity-layout">
     <div class="cavity-prompt">
      <div class="cavity-heading">
       <div class="cavity-brand"><img src="../assets/imgGroup2.svg" width="17" height="18" alt="">${info.clinic}<span>·</span>${q.category}</div>
-      <h2 id="journey-title-0">${q.lead} <span><em>${q.stress}</em> ${q.question}</span></h2>
+      <h1 id="cavity-title">${q.lead} <span><em>${q.stress}</em> ${q.question}</span></h1>
      </div>
      <div class="cavity-staff">
       <button type="button" class="cavity-photo" data-profile="${doctor}" aria-haspopup="dialog" aria-label="${name} ${position} 약력 보기">${pic(q.doctor,'','',false)}</button>
@@ -1926,7 +1926,7 @@ function mountProcessModels(k){
  if(!container||!flow[k])return
  liveModels=new AbortController()
  const {signal}=liveModels
- const consult=container.querySelector('.cavity-consult')
+ const consult=main.querySelector('.cavity-consult')
  if(consult&&'IntersectionObserver' in window){
   const visible=new IntersectionObserver(entries=>{
    for(const entry of entries)entry.target.classList.toggle('in-screen',entry.isIntersecting)
@@ -1945,10 +1945,9 @@ function mountProcessModels(k){
   console.warn('진료 모형을 불러오지 못했습니다.',error)
  })
 }
-function processSection(k){
+function processSection(k,hasConsultation=false){
  if(!flow[k])return ''
  const info=data.processInfo[k]
- const consult=k==='decay'&&info.consultation&&flow[k].length===2
  const step=([name,desc,brief],i)=>`<li>
   <details class="journey-step${brief.point?' spotlight':''}">
    <summary>
@@ -1963,8 +1962,7 @@ function processSection(k){
    <div class="journey-detail">${bodyText(desc)}${depthExamples(brief.depthExamples)}</div>
   </details>
  </li>`
- return `<div id="process" class="journeys${consult?' has-consultation':''}">${flow[k].map(([title,steps],j)=>{
-  if(consult&&j===0)return cavityConsultation(info,steps)
+ return `<div id="process" class="journeys${hasConsultation?' has-consultation':''}">${flow[k].map(([title,steps],j)=>{
   const group=info.groups[j]
   return `<section class="wrap journey" id="path-${j}" aria-labelledby="journey-title-${j}">
    <div class="journey-intro">
@@ -1996,7 +1994,9 @@ function treatment(k){
  const service=(k==='jaw'||k==='wisdom')?`<nav aria-label="사랑니와 턱관절" class="top-switch"><div class="switch"><a href="#wisdom" ${k==='wisdom'?'aria-current="page"':''}>사랑니 발치</a><a href="#jaw" ${k==='jaw'?'aria-current="page"':''}>턱관절 치료</a></div></nav>`:''
  const detail=first?`<div id="moreInfo" class="feature-details"><div class="wrap intro treatment before-questions"><h2>${title}</h2><p>${intro}</p></div>${first}</div>`:''
  const more=group===2?`<details class="wrap finder"><summary>다른 임플란트 · 틀니 진료 찾기${icon('plus')}</summary>${guideList()}</details>`:''
- return `${service}${faq(k)}${detail}${processSection(k)}${additional(k)}${more}`
+ const consultation=k==='decay'&&data.processInfo[k]?.consultation&&flow[k]?.length===2
+  ? cavityConsultation(data.processInfo[k],flow[k][0][1]) : ''
+ return `${service}${consultation}${faq(k,consultation?'h2':'h1')}${detail}${processSection(k,!!consultation)}${additional(k)}${more}`
 }
 function withIntro(k,build){
  return faq(k)+'<div id="moreInfo">'+build()+'</div>'
@@ -2101,7 +2101,7 @@ window.addEventListener('hashchange',changePage);
 window.addEventListener('resize',()=>{if(!navScreen())closeMega();else if(modal.classList.contains('drawer')&&modal.open)modal.close()});
 if('scrollRestoration' in history)history.scrollRestoration='manual';
 buildHeader();footer();render();
-// Shared links may land directly on the consultation. Normal navigation still opens the FAQ.
+// Existing direct links skip the subnavigation and land on the comparison.
 if(location.hash==='#decay'&&new URLSearchParams(location.search).get('view')==='cavity'){
  const panel=main.querySelector('.cavity-consult')
  requestAnimationFrame(()=>{
