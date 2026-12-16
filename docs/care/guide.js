@@ -1815,6 +1815,103 @@ function processSpecialist(info){
   </div>
  </aside>`
 }
+// The clinical copy lives in processInfo. The same cutaway is used throughout the example.
+function consultationDefs(){
+ return `<svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">
+      <defs>
+        <linearGradient id="sbc-enamel" x1=".04" y1=".25" x2=".95" y2=".6">
+          <stop stop-color="#d9cbb6"/><stop offset=".16" stop-color="#fffef9"/><stop offset=".48" stop-color="#ece2cf"/><stop offset=".81" stop-color="#fffdf8"/><stop offset="1" stop-color="#cabcaa"/>
+        </linearGradient>
+        <radialGradient id="sbc-dentin" cx=".48" cy=".16" r=".94">
+          <stop stop-color="#ffe6b4"/><stop offset=".4" stop-color="#edbd81"/><stop offset="1" stop-color="#fff1d3"/>
+        </radialGradient>
+        <linearGradient id="sbc-pulp" x2=".3" y2="1"><stop stop-color="#b34336"/><stop offset=".42" stop-color="#ed8872"/><stop offset="1" stop-color="#ac4838"/></linearGradient>
+        <radialGradient id="sbc-cavity"><stop stop-color="#4d2a1f"/><stop offset=".76" stop-color="#80452a"/><stop offset="1" stop-color="#bc804c"/></radialGradient>
+        <linearGradient id="sbc-fill" x2=".1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#afd6cf"/></linearGradient>
+        <g id="sbc-tooth" stroke-linejoin="round">
+          <path d="M50 15C35 14 27 2 13 14C-1 26 10 45 13 59C15 73 14 99 24 118C28 125 33 125 34 116C36 101 40 75 50 74C61 75 63 100 66 116C68 126 73 125 77 117C86 97 84 73 87 59C91 43 101 26 87 14C74 2 64 14 50 15Z" fill="url(#sbc-enamel)" stroke="#bba58b" stroke-width="1.1"/>
+          <path d="M15 28Q20 11 38 19L49 22 65 18Q80 11 85 28" fill="none" stroke="#fff" stroke-opacity=".82" stroke-width="3.4" stroke-linecap="round"/>
+          <path d="M19 39C17 21 27 19 40 26Q50 31 60 26C77 18 85 26 81 40C74 65 85 82 71 116C70 97 64 67 50 66C34 67 31 97 29 116C16 86 26 63 19 39Z" fill="url(#sbc-dentin)" stroke="#d4a567" stroke-width=".8"/>
+          <path d="M28 112C28 80 36 70 32 47Q32 41 36 45Q50 54 64 45Q68 41 68 47C65 65 71 84 72 112C67 79 63 60 50 60C36 60 32 83 28 112Z" fill="url(#sbc-pulp)"/>
+          <path d="M36 51Q49 57 64 50" fill="none" stroke="#ffad9b" stroke-width="1.8" stroke-linecap="round"/>
+        </g>
+        <path id="sbc-early" d="M35 13Q50 17 64 13L58 19 54 22 48 20 43 21Z" fill="#cb9d68" stroke="#905a33" stroke-width="1"/>
+        <path id="sbc-mid" d="M35 12Q50 18 65 12L61 21 65 27 60 37 53 39 47 37 39 39 34 31 39 23Z" fill="url(#sbc-cavity)"/>
+        <path id="sbc-deep" d="M31 11Q50 18 68 11L65 18 71 26 65 37 60 43 51 45 44 43 36 39 31 29 35 23Z" fill="url(#sbc-cavity)"/>
+        <path id="sbc-hole" d="M33 11Q50 16 67 11L66 31Q64 41 57 41H42Q32 41 32 30Z" fill="#fff" stroke="#bd925d" stroke-width="1.1"/>
+        <g id="sbc-restored">
+          <path d="M33 11Q50 16 67 11L66 31Q64 41 57 41H42Q32 41 32 30Z" fill="url(#sbc-fill)" stroke="#438077" stroke-width=".95"/>
+          <path d="M38 17Q49 21 61 17" stroke="white" fill="none" stroke-width="2.7" stroke-linecap="round"/>
+        </g>
+        <path id="sbc-arrow" d="M1 9H15M10 4L15 9 10 14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" fill="none"/>
+      </defs>
+    </svg>`
+}
+function cavityConsultation(info,steps){
+ const q=info.consultation
+ const doctor=docs.findIndex(([id])=>id===q.doctor)
+ const [,name,position,,specialty]=docs[doctor]
+ const choices=['watch','repair','test']
+ const tooth=(state,crown=false)=>`<svg viewBox="${crown?'0 4 100 60':'0 0 100 128'}" aria-hidden="true" focusable="false">
+    <use href="#sbc-tooth"/>
+    ${state==='hole'?'<use href="#sbc-mid"/>':state==='restored'?'<use href="#sbc-hole"/>':''}
+    <use href="#sbc-${state}"/>
+   </svg>`
+ const figures=(states,captions)=>`<div class="cavity-sequence">${states.map((state,i)=>`
+    <figure>${tooth(state,true)}<figcaption>${captions[i]}</figcaption></figure>`).join(
+    '<svg class="cavity-arrow" viewBox="0 0 18 18" aria-hidden="true"><use href="#sbc-arrow"/></svg>')}</div>`
+ const option=(key,i)=>`<button class="cavity-pick" type="button" data-tooth="${key}" aria-pressed="${key==='repair'}" aria-controls="sbc-${key}">
+   ${tooth(['early','mid','deep'][i])}
+   <strong>${q[key].label}</strong>
+   <span class="cavity-tick" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M2.4 7.4l3 3 6-6.4" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </button>`
+ const panel=key=>{
+  const item=q[key]
+  return `<section class="cavity-answer" id="sbc-${key}" aria-labelledby="sbc-title-${key}" ${key==='repair'?'':'hidden'}>
+    <h3 id="sbc-title-${key}">${item.title}</h3>
+    <p>${item.body}</p>
+    ${key==='repair'?figures(['mid','hole','restored'],item.captions):''}
+    <p class="cavity-after"><b>${item.follow}</b> ${item.next}</p>
+    ${key==='test'?`<button type="button" class="cavity-nerve" data-jump="path-1">${item.action} ${icon('chevron',18)}</button>`:''}
+    ${key==='repair'?`<details class="cavity-extra">
+      <summary>${item.more}${icon('plus',17)}</summary>
+      <div>${[steps[2],steps[3]].map(([name,desc])=>`<h4>${name}</h4>${bodyText(desc)}`).join('')}</div>
+     </details>`:''}
+   </section>`
+ }
+ return `<section class="cavity-consult" id="path-0" aria-labelledby="journey-title-0">
+  ${consultationDefs()}
+  <div class="wrap cavity-layout">
+    <div class="cavity-prompt">
+     <div class="cavity-heading">
+      <div class="cavity-brand"><img src="../assets/imgGroup2.svg" width="17" height="18" alt="">${info.clinic}<span>·</span>${q.category}</div>
+      <h2 id="journey-title-0">${q.lead} <span><em>${q.stress}</em> ${q.question}</span></h2>
+     </div>
+     <div class="cavity-staff">
+      <button type="button" class="cavity-photo" data-profile="${doctor}" aria-haspopup="dialog" aria-label="${name} ${position} 약력 보기">${pic(q.doctor,'','',false)}</button>
+      <div>
+       <button class="cavity-credit" type="button" data-profile="${doctor}" aria-haspopup="dialog"><span>${specialty}</span> <b>${name} ${position}</b>${icon('right',14)}</button>
+       <p>${q.reply} <span>${q.hint}</span></p>
+      </div>
+     </div>
+    </div>
+    <div class="cavity-examples">
+     <div class="cavity-choices" role="group" aria-label="치아별 치료 계획 예시">${choices.map(option).join('')}</div>
+     <div aria-live="polite" aria-atomic="true">${choices.map(panel).join('')}</div>
+     <p class="cavity-notice">${q.notice}</p>
+    </div>
+  </div>
+ </section>`
+}
+function chooseTooth(button){
+ const root=button.closest('.cavity-examples')
+ for(const choice of root.querySelectorAll('[data-tooth]')){
+  const selected=choice===button
+  choice.setAttribute('aria-pressed',String(selected))
+  document.getElementById(choice.getAttribute('aria-controls')).hidden=!selected
+ }
+}
+
 function cavityScale(){
  const stages=['surface','dentin','deep']
  return `<span class="cavity-scale" role="img" aria-label="충치가 치아 표면에서 신경 가까이 깊어진 모습">
@@ -1829,8 +1926,19 @@ function mountProcessModels(k){
  if(!container||!flow[k])return
  liveModels=new AbortController()
  const {signal}=liveModels
+ const consult=container.querySelector('.cavity-consult')
+ if(consult&&'IntersectionObserver' in window){
+  const visible=new IntersectionObserver(entries=>{
+   for(const entry of entries)entry.target.classList.toggle('in-screen',entry.isIntersecting)
+  },{rootMargin:'-64px 0px 0px'})
+  visible.observe(consult)
+  visible.observe(consult.querySelector('.cavity-sequence'))
+  signal.addEventListener('abort',()=>visible.disconnect(),{once:true})
+ }
  import('./journey-motion.js?v=46').then(({connectDiagrams})=>{
-  if(!signal.aborted)connectDiagrams(container,flow[k],signal)
+  if(signal.aborted)return
+  const groups=[...container.querySelectorAll('.anatomy')].map(el=>flow[k][Number(el.dataset.groupIndex)])
+  connectDiagrams(container,groups,signal)
  }).catch(error=>{
   // Keep the written treatment steps usable on a network failure.
   container.querySelectorAll('.anatomy').forEach(el=>el.hidden=true)
@@ -1840,6 +1948,7 @@ function mountProcessModels(k){
 function processSection(k){
  if(!flow[k])return ''
  const info=data.processInfo[k]
+ const consult=k==='decay'&&info.consultation&&flow[k].length===2
  const step=([name,desc,brief],i)=>`<li>
   <details class="journey-step${brief.point?' spotlight':''}">
    <summary>
@@ -1854,13 +1963,14 @@ function processSection(k){
    <div class="journey-detail">${bodyText(desc)}${depthExamples(brief.depthExamples)}</div>
   </details>
  </li>`
- return `<div id="process" class="journeys">${flow[k].map(([title,steps],j)=>{
+ return `<div id="process" class="journeys${consult?' has-consultation':''}">${flow[k].map(([title,steps],j)=>{
+  if(consult&&j===0)return cavityConsultation(info,steps)
   const group=info.groups[j]
   return `<section class="wrap journey" id="path-${j}" aria-labelledby="journey-title-${j}">
    <div class="journey-intro">
     <h2 id="journey-title-${j}"><span class="journey-brand"><img src="../assets/imgGroup2.svg" alt="" width="19" height="20">${info.clinic}</span> ${title}</h2>
     <p>${group.lead}</p>
-    <div class="anatomy" aria-hidden="true"></div>
+    <div class="anatomy" data-group-index="${j}" aria-hidden="true"></div>
     ${processSpecialist(info.specialists?.[j])}
    </div>
    <ol class="journey-steps">${steps.map(step).join('')}</ol>
@@ -1949,6 +2059,7 @@ document.addEventListener('click',e=>{
  }
  const b=e.target.closest('button');if(!b)return;
  const d=b.dataset;
+ if('tooth' in d&&b.closest('.cavity-examples')){chooseTooth(b);return}
  if('implantToggle' in d){b.setAttribute('aria-expanded',String(b.getAttribute('aria-expanded')!=='true'));return}
  if('readerSize' in d){resizeReader(b);return}
  if('diagramRef' in d){showDiagram(b);return}
@@ -1990,5 +2101,12 @@ window.addEventListener('hashchange',changePage);
 window.addEventListener('resize',()=>{if(!navScreen())closeMega();else if(modal.classList.contains('drawer')&&modal.open)modal.close()});
 if('scrollRestoration' in history)history.scrollRestoration='manual';
 buildHeader();footer();render();
+// Shared links may land directly on the consultation. Normal navigation still opens the FAQ.
+if(location.hash==='#decay'&&new URLSearchParams(location.search).get('view')==='cavity'){
+ const panel=main.querySelector('.cavity-consult')
+ requestAnimationFrame(()=>{
+  if(panel?.isConnected&&!modal.open)panel.scrollIntoView({block:'start',behavior:'instant'})
+ })
+}
 
 }
