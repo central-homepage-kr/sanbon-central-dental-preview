@@ -137,7 +137,7 @@ function doctors(){
  const {heading,intro,closing,team}=data.profileIntro;
  return `<section class="profile-story" aria-label="의료진 소개"><div class="wrap doctors">
    <div class="profile-intro">
-    <h1 class="profiles-heading"><span>${heading[0]}</span> <strong>${heading[1]}</strong></h1>
+    <h1 class="profiles-heading">${heading.slice(0,-1).map(line=>`<span>${line}</span>`).join('')}<strong>${heading.at(-1)}</strong></h1>
     <p>${intro}</p>
    </div>
    <div class="profile-people" role="group" aria-label="원장별 전문 분야 보기">
@@ -1847,6 +1847,20 @@ function consultationDefs(){
       </defs>
     </svg>`
 }
+// The publisher's photo plate is used intact. Each view frames just one chewing surface.
+const occlusalPhotos={
+ watch:['226 167 162 162','M240 249Q238 224 253 210C265 198 292 179 319 182Q340 182 359 207C373 222 375 249 375 269C375 297 342 317 311 317Q273 318 256 294Q244 279 240 249Z'],
+ repair:['399 342 152 152','M411 419Q412 399 426 380L438 368Q452 354 464 352Q476 350 498 360C516 366 533 378 540 398Q544 420 542 444Q541 458 513 470Q470 491 449 484C427 478 422 455 415 443Z'],
+ test:['60 331 174 174','M71 416C72 375 109 360 137 353C162 347 201 366 211 388L219 406Q234 434 209 453Q193 470 177 475C147 488 127 492 99 471Q70 451 71 416Z']
+}
+function occlusalPhoto(key){
+ const [frame,outline]=occlusalPhotos[key]
+ return `<svg class="occlusal-photo" viewBox="${frame}" aria-hidden="true" focusable="false">
+  <defs><clipPath id="occlusal-${key}"><path d="${outline}"/></clipPath></defs>
+  <image width="550" height="494" href="assets/occlusal-duong-2021.jpg" clip-path="url(#occlusal-${key})"/>
+ </svg>`
+}
+
 function cavityConsultation(info,steps){
  const q=info.consultation
  const doctor=docs.findIndex(([id])=>id===q.doctor)
@@ -1860,8 +1874,8 @@ function cavityConsultation(info,steps){
  const figures=(states,captions)=>`<div class="cavity-sequence">${states.map((state,i)=>`
     <figure>${tooth(state,true)}<figcaption>${captions[i]}</figcaption></figure>`).join(
     '<svg class="cavity-arrow" viewBox="0 0 18 18" aria-hidden="true"><use href="#sbc-arrow"/></svg>')}</div>`
- const option=(key,i)=>`<button class="cavity-pick" type="button" data-tooth="${key}" aria-pressed="${key==='repair'}" aria-controls="sbc-${key}">
-   ${tooth(['early','mid','deep'][i])}
+ const option=key=>`<button class="cavity-pick" type="button" data-tooth="${key}" aria-pressed="${key==='repair'}" aria-controls="sbc-${key}">
+   ${occlusalPhoto(key)}
    <strong>${q[key].label}</strong>
    <span class="cavity-tick" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M2.4 7.4l3 3 6-6.4" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
   </button>`
@@ -1899,6 +1913,11 @@ function cavityConsultation(info,steps){
      <div class="cavity-choices" role="group" aria-label="치아별 치료 계획 예시">${choices.map(option).join('')}</div>
      <div aria-live="polite" aria-atomic="true">${choices.map(panel).join('')}</div>
      <p class="cavity-notice">${q.notice}</p>
+     <details class="cavity-sources">
+      <summary>실제 치아 사진 출처</summary>
+      <p>연구용으로 촬영한 발치 치아입니다. 위 설명은 가상의 진료 상황이며, 사진 속 치아의 진단이나 치료 기록이 아닙니다.</p>
+      <p>© 2021 D. L. Duong 외, <a href="https://www.mdpi.com/2075-4418/11/7/1136#diagnostics-11-01136-f002" target="_blank" rel="noopener noreferrer">Diagnostics 11(7), 1136, 그림 2</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> · 일부 발췌, 화면 밝기와 색감 조정</p>
+     </details>
     </div>
   </div>
  </section>`
@@ -2032,6 +2051,8 @@ function render(){
    centerScene=0;
  }
  const special={doctors:()=>faq(k),profiles:doctors,centers:centerPage,guide:guidePage,lifelong:()=>withIntro(k,maintenance)};
+ if(flow[k] || k==='warranty' || k==='lifelong') main.dataset.careTone=k
+ else delete main.dataset.careTone
  main.classList.toggle('q-page',!!qa[k]||k==='guide'||k==='profiles');main.innerHTML=heading(k)+(special[k]||treatment)(k)+contact(k);
  watchMobility()
  mountProcessModels(k)

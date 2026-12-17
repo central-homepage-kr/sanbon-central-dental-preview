@@ -2584,3 +2584,24 @@ img[src$="kang-profile.png"]{background:radial-gradient(ellipse at 30% 32%,#f0e6
  0%,22%,50%,100%{clip-path:inset(0)}
  25%,40%{clip-path:inset(100% 0 0)}
 }
+
+
+/* Profile copy comes from the three lines in clinic.json. */
+.profile-intro .profiles-heading > span {display:block}
+@media(max-width:365px){
+ .profile-intro .profiles-heading {font-size:6.65vw}
+}
+
+/* Display the original chewing-surface photos at the same scale on each card. */
+.cavity-pick > svg.occlusal-photo {
+ display:block;width:82%;max-width:118px;height:auto;aspect-ratio:1;
+ filter:brightness(1.025) saturate(.92) contrast(1.06) drop-shadow(0 3px 2px #37211525)
+}
+.cavity-pick .cavity-tick {z-index:1}
+.cavity-sources {margin:5px auto 0;text-align:center;color:#625751;font-size:12px;line-height:1.55;text-wrap:pretty}
+.cavity-sources summary {display:list-item;width:fit-content;margin:auto;padding:4px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.cavity-sources a {color:#71412f;text-decoration:underline;text-underline-offset:2px}
+.cavity-sources p {margin:3px auto;max-width:40em}
+@media(max-width:840px){
+ .cavity-pick > svg.occlusal-photo {width:84%;max-width:98px}
+}

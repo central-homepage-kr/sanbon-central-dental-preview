@@ -1,0 +1,106 @@
+/* Keep the clinic's charcoal header, title colors and orange logo. Scope the accents to care pages. */
+#content[data-care-tone] {
+  --care-accent:#284c76;
+  --care-tint:#eaf0f7;
+  --care-veil:#e6eef6b0;
+  --care-action:linear-gradient(145deg,#9b5654,#74343b);
+  --care-chevron:#ffb35a;
+  --care-action-shadow:0 4px 9px #342c282b;
+}
+#content:is([data-care-tone="gum"],[data-care-tone="lifelong"],[data-care-tone="wisdom"],[data-care-tone="dentures"]) {
+  --care-accent:#884248;
+  --care-tint:#fae9e5;
+  --care-veil:#f5e3dc9e;
+}
+#content:is([data-care-tone="implant"],[data-care-tone="full"],[data-care-tone="bone"],[data-care-tone="redo"],[data-care-tone="health"],[data-care-tone="warranty"]) {
+  --care-accent:#365e69;
+  --care-tint:#e4eef0;
+  --care-veil:#dfedefa3;
+}
+#content:is([data-care-tone="braces"],[data-care-tone="clear"],[data-care-tone="sleep"]) {
+  --care-accent:#5e506f;
+  --care-tint:#f1ebf6;
+  --care-veil:#ebe5f2a8;
+}
+#content:is([data-care-tone="white"],[data-care-tone="veneer"]) {
+  --care-accent:#8b5137;
+  --care-tint:#fbefe6;
+  --care-veil:#f5e7dca6;
+}
+#content[data-care-tone="decay"] {--care-photo:url("assets/conserve.webp")}
+#content[data-care-tone="gum"] {--care-photo:url("assets/consult.webp")}
+#content[data-care-tone="implant"] {--care-photo:url("assets/operation.webp")}
+
+/* All process links, including the two vertical actions and aftercare information. */
+#content[data-care-tone] :is(.ask-cta,.cavity-nerve,.implant-duo button)[data-jump] {
+  background:var(--care-action);
+  color:#fff;
+  border:1px solid #ffffff73;
+  border-radius:9px;
+  font-weight:600;
+  box-shadow:var(--care-action-shadow);
+}
+#content[data-care-tone] .treatment-group .ask-cta span+span {color:#fff}
+#content[data-care-tone] .ask-cta::after {border-color:var(--care-chevron)}
+#content[data-care-tone] :is(.cavity-nerve,.implant-duo button[data-jump]) {
+  display:flex;justify-content:center;align-items:center
+}
+#content[data-care-tone] :is(.cavity-nerve,.implant-duo button[data-jump])>svg {display:none}
+#content[data-care-tone] :is(.cavity-nerve,.implant-duo button[data-jump])::after {
+  content:"";display:block;box-sizing:content-box;width:.43em;height:.43em;flex:none;
+  border:solid var(--care-chevron);border-width:0 2px 2px 0;
+  transform:translateY(-.13em) rotate(45deg);margin-left:.52em
+}
+#content[data-care-tone] .implant-duo button[data-jump]::after {margin-left:auto;margin-right:5px}
+@media (hover:hover) {
+  #content[data-care-tone] :is(.ask-cta,.cavity-nerve,.implant-duo button)[data-jump]:hover {
+    background:linear-gradient(145deg,#914b4c,#652b34);
+    box-shadow:0 5px 11px #342c2838
+  }
+}
+#content[data-care-tone] button[data-jump]:focus-visible {outline:3px solid #a14f1b;outline-offset:3px}
+
+/* Subtle tints over the existing clinic backgrounds. */
+#content:is([data-care-tone="decay"],[data-care-tone="gum"],[data-care-tone="implant"]) #faq::before {
+  background:var(--care-photo) center/cover no-repeat;filter:blur(2px)
+}
+#content[data-care-tone] #faq::after {
+  background:linear-gradient(180deg,#fcf9f6fa 0%,#fffaf7ba 23%,var(--care-veil) 57%,#fffdfb70 79%,#fffdfaef)
+}
+#content[data-care-tone] #faq .bubble svg {background:var(--care-tint);color:var(--care-accent)}
+#content[data-care-tone] #faq .bubble:is(:hover,:focus-visible) svg {color:white;background:var(--care-accent)}
+#content[data-care-tone] #faq .treatment-group .bubble::before,
+#content[data-care-tone] #faq .drpick.dr-18 .lines small,
+#content[data-care-tone] .cavity-consult :is(.cavity-credit span,.cavity-arrow) {color:var(--care-accent)}
+#content[data-care-tone] #faq :is(.specialty-link,.drpick.dr-18) {
+  background:linear-gradient(110deg,var(--care-tint),#fff 61%);
+  border-color:#dbcfc5
+}
+#content[data-care-tone] #faq .specialty-link {
+  color:var(--care-accent);
+  box-shadow:inset 0 0 0 1px #ffffffbf,0 3px 10px #38231024
+}
+#content[data-care-tone] #faq .specialty-topic {border-color:currentColor}
+#content[data-care-tone] #faq .specialty-link:is(:hover,:focus-visible) {background:var(--care-tint)}
+#content[data-care-tone] #faq .drpick.dr-18::after {background:var(--care-tint);border-color:#dbcfc5}
+
+/* Preserve each treatment's layout and keep high contrast on dark highlighted steps. */
+#content[data-care-tone] .journeys {
+  background:linear-gradient(111deg,#fbf7f3,#fff 65%,#faf8f6);
+  color:var(--charcoal)
+}
+#content[data-care-tone] .journey-intro .process-specialist {
+  background:linear-gradient(110deg,var(--care-tint),#faf8f6 85%)
+}
+#content[data-care-tone] :is(.process-specialty,.anatomy-label span,.journey-step:not(.spotlight) .journey-num) {
+  color:var(--care-accent)
+}
+#content[data-care-tone] .journey-step:not(.spotlight) .journey-num::before {background:var(--care-tint)}
+#content[data-care-tone] .spotlight .journey-num::before {background:var(--care-accent)}
+#content[data-care-tone] .spotlight .journey-num {color:#fff}
+#content[data-care-tone] .clinic-point {
+  width:fit-content;color:white;background:var(--care-accent);padding:3px 7px;
+  font-size:clamp(12px,3.34vw,14px);border-radius:5px;line-height:1.4
+}
+#content[data-care-tone] .clinic-point::before {display:none}
+
