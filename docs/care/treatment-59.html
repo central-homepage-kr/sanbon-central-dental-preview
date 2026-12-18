@@ -5130,23 +5130,34 @@ try {
 <link rel="stylesheet" href="tones.css?v=52">
 <style>
 /* 담당의 찾기와 의료진 소개의 배경에만 원내 사진 사용 */
-#content #faq[data-service="doctors"] {background:#faf6f0;isolation:isolate;overflow:hidden}
+#content #faq[data-service="doctors"] {
+  --rise:clamp(30px,4vw,58px);
+  background:#f3ebe2;isolation:isolate;overflow:hidden;
+}
 #content #faq[data-service="doctors"]::before {
-  background:url("assets/lobby.webp") 37% 36%/cover no-repeat;
-  opacity:.38;filter:saturate(.74) blur(1px);
+  inset:0 0 auto;height:clamp(212px,52vw,500px);
+  background:url("assets/lobby.webp") 42% 68%/cover no-repeat;
+  opacity:.79;filter:saturate(.82);
+  mask-image:linear-gradient(#000 56%,transparent);
 }
 #content #faq[data-service="doctors"]::after {
-  background:linear-gradient(180deg,#fffaf45c,#fffaf40d 45%,#fffaf435 82%,#fffaf4ac);
+  background:radial-gradient(ellipse min(46vw,440px) 130px at 50% calc(var(--rise) + 42px),#fffcf5ee 5%,#fffcf5a1 48%,transparent);
 }
+#content #faq[data-service="doctors"] #qaTitle {text-shadow:0 1px 6px #fff}
+#content #faq[data-service="doctors"] .doctor-finder {margin-top:clamp(27px,3.4vw,55px)}
 #content #faq[data-service="doctors"] .lead-question {word-break:keep-all}
 #content #faq[data-service="doctors"] .lead-question strong {font-size:clamp(21px,6.95vw,35px)}
-#content .profile-story {position:relative;isolation:isolate;overflow:hidden;background:#faf7f2}
+#content .profile-story {position:relative;isolation:isolate;overflow:hidden;background:#f8f4ee}
 #content .profile-story::before {
-  content:"";position:absolute;inset:-4px;z-index:-1;pointer-events:none;
-  background:url("assets/center.webp") 69% 35%/cover no-repeat;
-  opacity:.26;filter:saturate(.62) blur(1px);
-  mask-image:linear-gradient(180deg,#000c,#000 26%,#000b 78%,#0004);
+  content:"";position:absolute;inset:0 0 auto;z-index:-1;pointer-events:none;
+  height:clamp(326px,54vw,670px);
+  background:radial-gradient(ellipse min(55vw,510px) clamp(155px,18vw,250px) at 50% clamp(87px,11vw,155px),#fffcf6 8%,#fffcf6bf 47%,transparent),
+    url("assets/center.webp") 76% 68%/cover no-repeat;
+  opacity:.76;filter:saturate(.68);
+  mask-image:linear-gradient(#000 57%,transparent);
 }
+#content .profile-intro {text-shadow:0 1px 6px white}
+#content .profile-intro p {color:#48372c}
 
 </style>
 </head>
