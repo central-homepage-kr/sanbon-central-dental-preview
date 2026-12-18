@@ -1,4 +1,3 @@
-
 export function mountGuide(data, home) {
 const {menu,names,qa,flow,guide,compare,gums,jaw,life,docs,responders,readingKeys,answerPhotos,contact:contactInfo}=data;
 const {mapURL,address,phone}=contactInfo;
@@ -78,7 +77,13 @@ function reserve(){
 }
 function footer(){
   $('#foot').innerHTML=`<div class="wrap foot-row"><div>${logo(true)}<p>산본중심치과의원 <i></i> 대표원장 강명범 <i></i> 사업자등록번호 708-58-00920</p>
-  <p>${address}　${outside(mapURL,'지도 보기')}</p></div>
+  <p>${address}　${outside(mapURL,'지도 보기')}</p>
+     <details class="cavity-sources">
+      <summary>치아 사진 출처</summary>
+      <p>연구용으로 촬영한 발치 치아입니다. 치아별 설명은 가상의 진료 상황이며, 사진 속 치아의 진단이나 치료 기록이 아닙니다.</p>
+      <p>© 2021 D. L. Duong 외, <a href="https://www.mdpi.com/2075-4418/11/7/1136#diagnostics-11-01136-f002" target="_blank" rel="noopener noreferrer">Diagnostics 11(7), 1136, 그림 2</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> · 일부 발췌, 화면 밝기와 색감 조정</p>
+     </details>
+  </div>
   <div class="foot-right"><a href="tel:${phone.replaceAll("-","")}">${phone}</a><p>${outside(contactInfo.talk,'네이버 톡톡')}<i></i>${outside(contactInfo.kakao,'카카오톡 상담')}</p></div></div>`;
 }
 const groups=(items,cls='links')=>`<div class="${cls}">${items.map(k=>navLink(k)).join('')}</div>`;
@@ -347,21 +352,43 @@ function doctorFinder(){
    </article>`
  }).join('')}</div>`
 }
+// The six-question sample keeps its original buttons beside the questions.
+const questionPreview=main.hasAttribute('data-question-preview')
+function questionButtons({items,layout}){
+ return items.map(([id,message,focus])=>askTarget(id,'bubble',
+    icon('plus',20)+'<span>'+colorQuestion(layout==='frame'?message.replace(/\s*\n\s*/g,' '):message,focus)+'</span>'))
+}
+function treatmentPrompts(processGroups,bubbles){
+ const groups=[bubbles.slice(0,3),bubbles.slice(3)]
+ return processGroups.map(([title],i)=>`
+    <div class="treatment-group" role="group" aria-label="${title} 관련 질문">
+     <div class="prompt-set">${groups[i].join('')}</div>
+     <button class="ask-cta" type="button" data-care-path="${i}" aria-haspopup="dialog" aria-label="${title} 보기">
+      <span>${title.replace(/ 과정$/,'')}</span><span>과정 보기</span>
+     </button>
+    </div>`)
+}
+function decayQuestions(bubbles){
+ const link=questions.decay.specialtyLink
+ const specialty=link?askTarget(link.index,'decay-department',
+  `${specialtyMark}${link.department} 특화진료 ${icon('right',16)}`):''
+ return `<div class="decay-faq-groups">${flow.decay.map(([title],i)=>`
+   <div class="decay-topic">
+    <div class="decay-topic-head">
+     <h3 id="decay-topic-${i}">${title.replace(/ 과정$/,'')}</h3>
+     ${i===1?specialty:''}
+    </div>
+    <div class="prompt-set" role="group" aria-labelledby="decay-topic-${i}">
+     ${(i===0?bubbles.slice(0,3):bubbles.slice(3)).join('')}
+    </div>
+   </div>`).join('')}</div>`
+}
 function questionGarden(k,processGroups){
  if(k==='doctors')return doctorFinder()
  const {items,layout}=questions[k],art=drawings[k]
- const bubbles=items.map(([id,message,focus])=>askTarget(id,'bubble',
-    icon('plus',20)+'<span>'+colorQuestion(layout==='frame'?message.replace(/\s*\n\s*/g,' '):message,focus)+'</span>'))
- if(processGroups){
-  const groups=[bubbles.slice(0,3),bubbles.slice(3)]
-  return `<div class="treatment-questions">${processGroups.map(([title],i)=>`
-    <div class="treatment-group" role="group" aria-label="${title} 관련 질문">
-     <div class="prompt-set">${groups[i].join('')}</div>
-     <button class="ask-cta" type="button" data-jump="path-${i}" aria-label="${title} 보기">
-      <span>${title.replace(/ 과정$/,'')}</span><span>과정 보기</span>
-     </button>
-    </div>`).join('')}</div>`
- }
+ const bubbles=questionButtons(questions[k])
+ if(processGroups&&!questionPreview)return decayQuestions(bubbles)
+ if(processGroups)return `<div class="treatment-questions">${treatmentPrompts(processGroups,bubbles).join('')}</div>`
  if(k==='dentures')return `<div class="denture-questions">${bubbles.join('')}</div>${sceneSubject(k)}`
  const set=`<div class="prompt-set">${bubbles.join('')}</div>`
  if(layout==='frame')return set
@@ -456,7 +483,7 @@ function specialtyButton(link){
 }
 function faq(k,headingTag='h1'){
  const {top,cta,heading,specialtyLink}=questions[k]
- const feature=specialtyButton(specialtyLink)
+ const feature=k==='decay'&&!questionPreview?'':specialtyButton(specialtyLink)
  const name=heading?.lead ?? topic(k).replaceAll(' · ','·')
  const title=heading?.strong ?? faqHeading
  const opening=askTarget(top,'lead-question',`<span>${name}</span> <strong><em class="question-key">${title}</em></strong>`)
@@ -467,7 +494,7 @@ function faq(k,headingTag='h1'){
  return `<section id="faq" class="question-section${feature?' has-specialty-link':''}" data-layout="${questions[k].layout}" data-presentation="${statements.has(k)?'statement':'question'}" aria-labelledby="qaTitle" data-service="${k}">
    <div class="clinic-questions">
      ${feature}
-     <${headingTag} id="qaTitle">${opening}${k==='decay'?cavityScale():''}</${headingTag}>
+     <${headingTag} id="qaTitle">${opening}${k==='decay'?scenePhoto(data.processInfo.decay.faqPhoto,'decay-faq-photo'):''}</${headingTag}>
      ${questionGarden(k,processGroups)}
      ${action}
    </div>
@@ -1792,29 +1819,6 @@ function archPanel(){
  return `<div class="arch-panel"><button type="button" class="return-prose" data-reader-return hidden>읽던 곳으로 돌아가기</button><div class="arch-spec">${archSteps.map(([lbl],i)=>`<button aria-pressed="${i===archIndex}" data-arch="${i}">${lbl}</button>`).join('')}</div><div id="archResult" aria-live="polite">${archGraphic()}</div><small>이해를 돕기 위한 예시로 실제 식립 위치와 수는 환자마다 다릅니다.</small></div>`;
 }
 
-function depthExamples(examples){
- if(!examples?.length)return ''
- return `<div class="depth-examples">${examples.map(({stage,title,text})=>`
-  <figure>${tooth('decay',stage)}
-   <figcaption><strong>${title}</strong><p>${text}</p></figcaption>
-  </figure>`).join('')}</div>`
-}
-function processSpecialist(info){
- if(!info)return ''
- const index=docs.findIndex(([id])=>id===info.doctor)
- if(index<0)return ''
- const [id,name,position,,specialty]=docs[index]
- return `<aside class="process-specialist" aria-label="담당 의료진">
-  ${pic(id,'','process-portrait')}
-  <div>
-   <strong class="process-specialty">${specialty}</strong>
-   <button type="button" data-profile="${index}" aria-haspopup="dialog">
-    <b>${name} ${position}</b><span>약력 보기 ${icon('right',15)}</span>
-   </button>
-   <p>${info.focus}</p>
-  </div>
- </aside>`
-}
 // The clinical copy lives in processInfo. The same cutaway is used throughout the example.
 function consultationDefs(){
  return `<svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">
@@ -1866,6 +1870,8 @@ function cavityConsultation(info,steps){
  const doctor=docs.findIndex(([id])=>id===q.doctor)
  const [,name,position,,specialty]=docs[doctor]
  const choices=['watch','repair','test']
+ const first=choices[0]
+ const shortcuts=questionPreview?'':careLinks('decay')
  const tooth=(state,crown=false)=>`<svg viewBox="${crown?'0 4 100 60':'0 0 100 128'}" aria-hidden="true" focusable="false">
     <use href="#sbc-tooth"/>
     ${state==='hole'?'<use href="#sbc-mid"/>':state==='restored'?'<use href="#sbc-hole"/>':''}
@@ -1874,22 +1880,22 @@ function cavityConsultation(info,steps){
  const figures=(states,captions)=>`<div class="cavity-sequence">${states.map((state,i)=>`
     <figure>${tooth(state,true)}<figcaption>${captions[i]}</figcaption></figure>`).join(
     '<svg class="cavity-arrow" viewBox="0 0 18 18" aria-hidden="true"><use href="#sbc-arrow"/></svg>')}</div>`
- const option=key=>`<button class="cavity-pick" type="button" data-tooth="${key}" aria-pressed="${key==='repair'}" aria-controls="sbc-${key}">
+ const option=key=>`<button class="cavity-pick" type="button" data-tooth="${key}" aria-pressed="${key===first}" aria-controls="sbc-${key}">
    ${occlusalPhoto(key)}
    <strong>${q[key].label}</strong>
    <span class="cavity-tick" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M2.4 7.4l3 3 6-6.4" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
   </button>`
  const panel=key=>{
   const item=q[key]
-  return `<section class="cavity-answer" id="sbc-${key}" aria-labelledby="sbc-title-${key}" ${key==='repair'?'':'hidden'}>
+  return `<section class="cavity-answer" id="sbc-${key}" aria-labelledby="sbc-title-${key}" ${key===first?'':'hidden'}>
     <h2 id="sbc-title-${key}">${item.title}</h2>
     <p>${item.body}</p>
     ${key==='repair'?figures(['mid','hole','restored'],item.captions):''}
     <p class="cavity-after"><b>${item.follow}</b> ${item.next}</p>
-    ${key==='test'?`<button type="button" class="cavity-nerve" data-jump="path-1">${item.action} ${icon('chevron',18)}</button>`:''}
+    ${questionPreview&&key==='test'?`<button type="button" class="cavity-nerve" data-care-path="1" aria-haspopup="dialog">${item.action} ${icon('chevron',18)}</button>`:''}
     ${key==='repair'?`<details class="cavity-extra">
       <summary>${item.more}${icon('plus',17)}</summary>
-      <div>${[steps[2],steps[3]].map(([name,desc])=>`<h3>${name}</h3>${bodyText(desc)}`).join('')}</div>
+      <div>${steps.filter(([,,item])=>['anaesthetic','recall'].includes(item.art)).map(([name,desc])=>`<h3>${name}</h3>${bodyText(desc)}`).join('')}</div>
      </details>`:''}
    </section>`
  }
@@ -1912,14 +1918,10 @@ function cavityConsultation(info,steps){
     <div class="cavity-examples">
      <div class="cavity-choices" role="group" aria-label="치아별 치료 계획 예시">${choices.map(option).join('')}</div>
      <div aria-live="polite" aria-atomic="true">${choices.map(panel).join('')}</div>
-     <p class="cavity-notice">${q.notice}</p>
-     <details class="cavity-sources">
-      <summary>실제 치아 사진 출처</summary>
-      <p>연구용으로 촬영한 발치 치아입니다. 위 설명은 가상의 진료 상황이며, 사진 속 치아의 진단이나 치료 기록이 아닙니다.</p>
-      <p>© 2021 D. L. Duong 외, <a href="https://www.mdpi.com/2075-4418/11/7/1136#diagnostics-11-01136-f002" target="_blank" rel="noopener noreferrer">Diagnostics 11(7), 1136, 그림 2</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> · 일부 발췌, 화면 밝기와 색감 조정</p>
-     </details>
+     ${shortcuts}
     </div>
   </div>
+  ${shortcuts?'<div class="cavity-divider" aria-hidden="true"><img src="../assets/imgGroup2.svg" width="18" height="19" alt=""></div>':''}
  </section>`
 }
 function chooseTooth(button){
@@ -1931,13 +1933,88 @@ function chooseTooth(button){
  }
 }
 
-function cavityScale(){
- const stages=['surface','dentin','deep']
- return `<span class="cavity-scale" role="img" aria-label="충치가 치아 표면에서 신경 가까이 깊어진 모습">
-  ${studyDrawing('depth-strip',stages,true)}
-  ${stages.map(stage=>`<svg viewBox="230 46 345 416" fill="none" aria-hidden="true" focusable="false"><use href="#jaw-depth-strip-step-${stage}"/></svg>`).join('')}
- </span>`
+// The comparison animation lives in the cavity introduction, independently of process dialogs.
+let activeConsultation
+function observeConsultation(){
+ activeConsultation?.disconnect()
+ const consult=main.querySelector('.cavity-consult')
+ if(!consult||!('IntersectionObserver' in window))return
+ activeConsultation=new IntersectionObserver(entries=>{
+  for(const entry of entries)entry.target.classList.toggle('in-screen',entry.isIntersecting)
+ },{rootMargin:'-64px 0px 0px'})
+ activeConsultation.observe(consult)
+ activeConsultation.observe(consult.querySelector('.cavity-sequence'))
 }
+
+function depthExamples(examples){
+ if(!examples?.length)return ''
+ return `<div class="depth-examples">${examples.map(({stage,title,text})=>`
+  <figure>${tooth('decay',stage)}
+   <figcaption><strong>${title}</strong><p>${text}</p></figcaption>
+  </figure>`).join('')}</div>`
+}
+function processSpecialist(info){
+ if(!info)return ''
+ const index=docs.findIndex(([id])=>id===info.doctor)
+ if(index<0)return ''
+ const [id,name,position,,specialty]=docs[index]
+ return `<aside class="process-specialist" aria-label="담당 의료진">
+  ${pic(id,'','process-portrait')}
+  <div>
+   <strong class="process-specialty">${specialty}</strong>
+   <button type="button" data-profile="${index}" aria-haspopup="dialog">
+    <b>${name} ${position}</b><span>약력 보기 ${icon('right',15)}</span>
+   </button>
+   <p>${info.focus}</p>
+  </div>
+ </aside>`
+}
+function careLinks(k){
+ const paths=flow[k]
+ const info=data.processInfo[k]
+ return `<div class="care-links" role="group" aria-label="치료 과정 보기">
+  ${paths.map(([title],i)=>{
+   const group=info.groups[i]
+   const label=group.buttonLabel || (paths.length===1?questions[k].cta:`${title} 보기`)
+   return `<button class="ask-cta" type="button" data-care-path="${i}" aria-haspopup="dialog" aria-controls="modal">
+    ${scenePhoto(group.shortcutPhoto||group.cover,'link-photo',false)}
+    <span>${label}</span>${icon('right',20)}
+   </button>`
+  }).join('')}
+ </div>`
+}
+
+// The current service and group index select the steps. Nothing is mounted until requested.
+function openCarePath(j){
+ const path=flow[current]?.[j]
+ if(!path)return
+ const info=data.processInfo[current]
+ const step=([name,,brief],i)=>`<li class="care-phase${brief.point?' key-phase':''}">
+   <span class="phase-count" aria-hidden="true">${String(i+1).padStart(2,'0')}</span>
+   <div class="phase-text">
+    <h3>${brief.title||name}</h3>
+    <p>${brief.summary}</p>
+   </div>
+   ${scenePhoto(brief.photo,'phase-photo',false)}
+   ${brief.point&&brief.specialtyNote?`<p class="phase-specialty"><span aria-hidden="true">★</span>${brief.specialtyNote}</p>`:''}
+  </li>`
+ const [title,steps]=path
+ const group=info.groups[j]
+ const body=`<section class="care-path" id="path-${j}" aria-labelledby="journey-title-${j}">
+   <div class="path-cover">
+    ${scenePhoto(group.cover,'path-image',false)}
+    <h2 id="journey-title-${j}"><span><img src="../assets/imgGroup2.svg" width="16" height="17" alt="">${info.clinic}${group.department?`<em>${group.department}</em>`:''}</span>${title}</h2>
+   </div>
+   <p class="path-lead">${group.lead}</p>
+   <ol class="phase-list">${steps.map(step).join('')}</ol>
+  </section>
+  <p class="care-path-note">${data.processImageNote}</p>`
+ showModal(title,body,steps.length>4?'path-dialog long-path':'path-dialog')
+ modal.addEventListener('close',()=>{
+  if(!modal.open&&modal.classList.contains('path-dialog'))modal.replaceChildren()
+ },{once:true})
+}
+
 let liveModels
 function mountProcessModels(k){
  liveModels?.abort()
@@ -1945,15 +2022,6 @@ function mountProcessModels(k){
  if(!container||!flow[k])return
  liveModels=new AbortController()
  const {signal}=liveModels
- const consult=main.querySelector('.cavity-consult')
- if(consult&&'IntersectionObserver' in window){
-  const visible=new IntersectionObserver(entries=>{
-   for(const entry of entries)entry.target.classList.toggle('in-screen',entry.isIntersecting)
-  },{rootMargin:'-64px 0px 0px'})
-  visible.observe(consult)
-  visible.observe(consult.querySelector('.cavity-sequence'))
-  signal.addEventListener('abort',()=>visible.disconnect(),{once:true})
- }
  import('./journey-motion.js?v=46').then(({connectDiagrams})=>{
   if(signal.aborted)return
   const groups=[...container.querySelectorAll('.anatomy')].map(el=>flow[k][Number(el.dataset.groupIndex)])
@@ -2015,7 +2083,7 @@ function treatment(k){
  const more=group===2?`<details class="wrap finder"><summary>다른 임플란트 · 틀니 진료 찾기${icon('plus')}</summary>${guideList()}</details>`:''
  const consultation=k==='decay'&&data.processInfo[k]?.consultation&&flow[k]?.length===2
   ? cavityConsultation(data.processInfo[k],flow[k][0][1]) : ''
- return `${service}${consultation}${faq(k,consultation?'h2':'h1')}${detail}${processSection(k,!!consultation)}${additional(k)}${more}`
+ return `${service}${consultation}${faq(k,consultation?'h2':'h1')}${detail}${k==='decay'?'':processSection(k)}${additional(k)}${more}`
 }
 function withIntro(k,build){
  return faq(k)+'<div id="moreInfo">'+build()+'</div>'
@@ -2055,13 +2123,19 @@ function render(){
  else delete main.dataset.careTone
  main.classList.toggle('q-page',!!qa[k]||k==='guide'||k==='profiles');main.innerHTML=heading(k)+(special[k]||treatment)(k)+contact(k);
  watchMobility()
+ observeConsultation()
  mountProcessModels(k)
  if(k==='veneer')startCeramicDemo()
  window.scrollTo({top:0,left:0,behavior:'instant'});main.focus({preventScroll:true});
  const active=$('.sub-inner [aria-current]');
  if(active && active.parentElement.scrollWidth>active.parentElement.clientWidth)active.parentElement.scrollLeft=active.offsetLeft-(active.parentElement.clientWidth-active.offsetWidth)/2;
  parallax();
- if(questionIndex>=0){$('#faq')?.scrollIntoView({block:'start'});answerView(k,questionIndex)}
+ if(questionIndex>=0){
+  const topic=main.querySelector(`.decay-topic [data-ask="${questionIndex}"]`)?.closest('.decay-topic')
+  const section=topic||$('#faq')
+  section?.scrollIntoView({block:'start'})
+  answerView(k,questionIndex)
+ }
  if(fromSearch && main.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches){
    arrivalAnimation=(questionIndex>=0?modal:main).animate([{opacity:0},{opacity:1}],{duration:720,easing:'ease-in-out',id:'search-arrival'});
  }
@@ -2094,6 +2168,7 @@ document.addEventListener('click',e=>{
    document.querySelectorAll('[data-person]').forEach(item=>item.setAttribute('aria-pressed',item.dataset.person===selectedDoctor));
    $('#perspectives').innerHTML=profilePerspectives();
  }
+ if('carePath' in d){b.focus({preventScroll:true});openCarePath(Number(d.carePath));return}
  if('jump' in d){let t=$('#'+d.jump);t.tabIndex=-1;t.focus({preventScroll:true});scrollToNode(t)}
  if('center' in d)selectCenter(+d.center);
  if('centerScene' in d){
@@ -2122,12 +2197,18 @@ window.addEventListener('hashchange',changePage);
 window.addEventListener('resize',()=>{if(!navScreen())closeMega();else if(modal.classList.contains('drawer')&&modal.open)modal.close()});
 if('scrollRestoration' in history)history.scrollRestoration='manual';
 buildHeader();footer();render();
-// Existing direct links skip the subnavigation and land on the comparison.
-if(location.hash==='#decay'&&new URLSearchParams(location.search).get('view')==='cavity'){
- const panel=main.querySelector('.cavity-consult')
- requestAnimationFrame(()=>{
-  if(panel?.isConnected&&!modal.open)panel.scrollIntoView({block:'start',behavior:'instant'})
- })
+// Older process bookmarks lead to the shortcuts without opening a dialog.
+if(location.hash==='#decay'){
+ const view=new URLSearchParams(location.search).get('view')
+ const panel=view==='cavity'?$('#cavity-consult'):
+  (view==='process'||view==='nerve')?$('.care-links')||$('.treatment-questions'):null
+ if(panel){
+  const align=()=>{if(panel.isConnected&&!modal.open)panel.scrollIntoView({block:'start',behavior:'instant'})}
+  align()
+  const top=window.scrollY
+  document.fonts.ready.then(()=>{if(Math.abs(window.scrollY-top)<3)align()})
+ }
 }
 
 }
+

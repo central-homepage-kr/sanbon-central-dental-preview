@@ -1666,7 +1666,7 @@ em.question-key{font-style:normal;color:var(--reading-accent)}
  .concern-copy>span{font-size:clamp(13px,3.7vw,15px)}
  .concern-copy svg{width:1.12em}
 }
-/* Keep the depth comparison beside the title so the questions stay in view. */
+/* Keep the consultation photograph beside the title. */
 .q-page #faq[data-service="decay"] #qaTitle{
  display:flex;align-items:center;justify-content:space-between;gap:2%;
  width:min(91%,620px);margin:auto;padding:0;text-align:left;
@@ -1674,9 +1674,6 @@ em.question-key{font-style:normal;color:var(--reading-accent)}
 #faq[data-service="decay"] .lead-question{
  align-items:flex-start;text-align:left;gap:.16em;font-size:calc(clamp(18px,6.52vw,36px) * var(--tuneSize,1));
 }
-.cavity-scale{display:flex;align-items:center;flex:0 0 34%;filter:drop-shadow(0 4px 3px #55312421)}
-.cavity-scale svg[viewBox]{width:34%;overflow:visible}
-.cavity-scale svg[viewBox]+svg{margin-left:-1%}
 #faq[data-service="decay"] .treatment-questions{margin-top:clamp(12px,1.9svh,19px)}
 @media(min-width:740px){
  .q-page #faq[data-service="decay"] #qaTitle{width:min(88%,620px)}
@@ -2525,7 +2522,6 @@ img[src$="kang-profile.png"]{background:radial-gradient(ellipse at 30% 32%,#f0e6
  font-size:16px;min-height:46px;width:100%;padding:8px;
 }
 .cavity-nerve svg{color:#ffaf42}
-.cavity-notice{font-size:13px;color:#585d64;line-height:1.5;text-align:center;margin:13px 0 0;text-wrap:balance}
 @media(max-width:700px){
  body:has(.cavity-consult.in-screen) .up{visibility:hidden}
 }
@@ -2555,7 +2551,6 @@ img[src$="kang-profile.png"]{background:radial-gradient(ellipse at 30% 32%,#f0e6
  .cavity-answer .cavity-after{margin-top:13px;padding-top:12px}
  .cavity-extra{margin-top:12px;padding-top:2px}
  .cavity-extra summary{font-size:15px}
- .cavity-notice{font-size:12px;margin-top:11px}
 }
 @media(max-width:350px){
  .cavity-layout{width:94%;gap:12px;padding-block:14px 19px}
@@ -2598,10 +2593,287 @@ img[src$="kang-profile.png"]{background:radial-gradient(ellipse at 30% 32%,#f0e6
  filter:brightness(1.025) saturate(.92) contrast(1.06) drop-shadow(0 3px 2px #37211525)
 }
 .cavity-pick .cavity-tick {z-index:1}
-.cavity-sources {margin:5px auto 0;text-align:center;color:#625751;font-size:12px;line-height:1.55;text-wrap:pretty}
-.cavity-sources summary {display:list-item;width:fit-content;margin:auto;padding:4px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
-.cavity-sources a {color:#71412f;text-decoration:underline;text-underline-offset:2px}
-.cavity-sources p {margin:3px auto;max-width:40em}
+.cavity-sources{display:none;margin-top:12px;color:#dfd6ce}
+#content[data-care-tone="decay"]~#foot .cavity-sources{display:block}
+.cavity-sources summary{width:fit-content;cursor:pointer;font-size:13px}
+.foot-row .cavity-sources p{font-size:13px;line-height:1.6;max-width:42em;margin-top:6px}
+.cavity-sources a{color:#fff;text-decoration:underline;text-underline-offset:2px}
 @media(max-width:840px){
  .cavity-pick > svg.occlusal-photo {width:84%;max-width:98px}
+}
+/* Introduce the doctor once at the start, next to her advice. */
+.cavity-consult{background:linear-gradient(115deg,#fbf7f2,#fff 76%)}
+.cavity-prompt,.cavity-answer{background:transparent;border:0;box-shadow:none;border-radius:0}
+.cavity-prompt{position:relative;isolation:isolate}
+.cavity-heading{color:#332b29;background:none;padding:5px 0 0}
+.cavity-heading h1{color:#332b29;font-size:clamp(25px,2.2vw,34px);letter-spacing:-.055em}
+.cavity-heading em,.cavity-brand{color:#89482e}
+.cavity-staff{display:block;padding:19px 0 0}
+.cavity-staff .cavity-photo{
+ position:absolute;right:0;top:0;width:36%;height:clamp(190px,15vw,230px);padding:0;
+ border-radius:0;mask-image:linear-gradient(black 78%,transparent),linear-gradient(90deg,transparent,black 12%,black 90%,transparent);mask-composite:intersect
+}
+.cavity-staff .cavity-photo img{object-fit:cover;object-position:center 4%;transform:scale(1.19);transform-origin:50% 7%}
+.cavity-credit{width:64%;display:flex;max-width:230px;row-gap:3px}
+.cavity-credit span{width:100%;text-align:left;line-height:1.48}
+.cavity-credit b{font-size:clamp(20px,1.6vw,25px)}
+.cavity-staff p{margin-top:24px;border-top:1px solid #e4dcd4;padding-top:16px;letter-spacing:-.04em}
+.cavity-staff p span{color:#765e51}
+.cavity-answer{padding:18px 0 0;margin-top:13px;border-top:1px solid #ded5cd}
+.cavity-answer:before{display:none}
+.cavity-consult .cavity-pick:not([aria-pressed=true]){background:transparent;box-shadow:none}
+.cavity-consult .cavity-pick:not([aria-pressed=true]):hover{background:#f6f2ed}
+@media(max-width:840px){
+ .cavity-layout{width:min(91%,580px)}
+ .cavity-prompt{max-width:500px;margin:auto;width:100%}
+ .cavity-heading{padding:2px 0 0}
+ .cavity-heading h1{font-size:clamp(21px,6.4vw,29px)}
+ .cavity-staff{padding:12px 0 0}
+ .cavity-staff .cavity-photo{height:clamp(154px,41vw,200px);width:36%}
+ .cavity-credit b{font-size:clamp(18px,4.9vw,23px)}
+ .cavity-staff p{margin-top:14px;padding-top:12px}
+ .cavity-answer{padding:15px 0 0}
+}
+@media(max-width:335px){
+ .cavity-heading h1{font-size:6.6vw}
+ .cavity-staff p{font-size:14px}
+}
+
+
+/* The close control stays reachable even on short screens. */
+dialog.path-dialog{
+ --care-accent:#284c76;--pad:clamp(14px,4.5vw,29px);
+ width:min(550px,95vw);max-width:96vw;max-height:94dvh;overflow:auto;
+ padding:0 var(--pad) 20px;background:white;color:#322d2b;letter-spacing:-.035em;
+ border-radius:16px;box-shadow:0 20px 72px #24170f40
+}
+.path-dialog::backdrop{background:#2117158c;backdrop-filter:blur(3px)}
+.path-dialog .dialog-head{
+ position:sticky;top:0;z-index:3;height:0;align-items:flex-start;justify-content:flex-end;margin:0
+}
+.path-dialog #dialogTitle{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.path-dialog .dialog-head .plain{
+ width:38px;height:38px;flex:none;margin:7px calc(7px - var(--pad)) 0 0;
+ border:1px solid #70432f25;border-radius:50%;background:#fffffff2;color:#342925;display:grid;place-items:center
+}
+.path-dialog .plain svg{width:21px;height:21px}
+.path-dialog .plain:hover{background:#fcf3e7}
+.path-dialog .care-path{padding-top:12px}
+.path-dialog .path-cover .path-image{right:12px}
+.path-dialog .care-path h2 span{white-space:nowrap}
+.path-dialog .path-cover h2{font-size:clamp(22px,6.7vw,30px)}
+.path-dialog .phase-text h3{font-size:clamp(16px,4.5vw,20px)}
+.path-dialog .phase-text p{font-size:clamp(14px,3.9vw,17px)}
+@media(max-height:680px){
+ .path-dialog .care-path .path-cover{min-height:76px}
+ .path-dialog .care-path .care-phase{min-height:66px;padding-block:8px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .path-dialog[open]{animation:cavity-note-in .18s ease-out both}
+}
+.care-path{
+ --path-ink:#853b3e;--path-wash:#fcf0ec;--path-rule:#e6c3be;
+ --num:33px;--space:14px;position:relative;outline:none;scroll-margin-top:14px
+}
+.care-path#path-1{--path-ink:var(--care-accent);--path-wash:#e9f1fa;--path-rule:#c1d4e7}
+.path-cover{isolation:isolate;position:relative;display:flex;align-items:center;min-height:115px;padding:18px 0}
+.care-path .path-image{
+ position:absolute;inset:0 0 0 auto;width:44%;z-index:-1;
+ mask-image:linear-gradient(90deg,transparent,#000 44%,#000 85%,transparent),linear-gradient(transparent,#000 15%,#000 84%,transparent);
+ mask-composite:intersect
+}
+.care-path h2{font-size:clamp(29px,2.55vw,36px);font-weight:750;line-height:1.2;letter-spacing:-.048em;color:#322b29}
+.care-path h2 span{
+ font-size:15px;line-height:1.35;font-weight:600;color:var(--path-ink);
+ display:flex;align-items:center;gap:6px;margin-bottom:7px;letter-spacing:-.035em
+}
+.care-path h2 em{font-style:normal;border-left:1px solid #d0c6c0;padding-left:7px;line-height:1.05}
+.path-lead{font-weight:520;font-size:clamp(17px,1.35vw,19px);line-height:1.54;margin:7px 0 0;padding:0 0 18px;color:#473e38;word-break:keep-all;text-wrap:pretty;border-bottom:2px solid var(--path-ink)}
+.care-path .phase-list{margin:0;list-style:none;padding:7px 0 0}
+.care-phase{
+ display:grid;position:relative;align-items:center;
+ grid-template-columns:var(--num) minmax(0,1fr) 64px;gap:var(--space);
+ min-height:92px;padding:12px 0
+}
+.phase-count{
+ display:grid;place-items:center;width:var(--num);height:var(--num);background:white;
+ color:var(--path-ink);font-size:16px;font-weight:680;letter-spacing:.01em;
+ font-variant-numeric:tabular-nums;position:relative;z-index:1
+}
+.care-phase:before{
+ content:"";position:absolute;inset:0 auto 0 calc(var(--num)/2 - .5px);
+ width:1px;background:var(--path-rule)
+}
+.care-phase:first-child:before{top:50%}
+.care-phase:last-child:before{bottom:50%}
+.phase-text h3{font-size:clamp(19px,1.5vw,22px);line-height:1.3;font-weight:700;letter-spacing:-.045em}
+.phase-text p{font-size:clamp(16px,1.23vw,18px);line-height:1.48;color:#554e4a;margin:4px 0 0;text-wrap:pretty}
+.phase-photo{aspect-ratio:1;width:100%;border-radius:10px}
+.key-phase .phase-count{background:var(--path-ink);color:#fff;border-radius:50%}
+.key-phase h3{color:var(--path-ink);font-weight:750}
+.key-phase{
+ background:linear-gradient(90deg,transparent 0%,var(--path-wash) 11%,var(--path-wash) 57%,transparent 97%)
+}
+.care-path-note{text-align:center;font-size:13px;line-height:1.5;color:#706158;margin:14px auto 0;text-wrap:balance}
+@media(max-width:1100px){
+ .care-path{--space:10px;--num:29px}
+ .care-phase{grid-template-columns:var(--num) minmax(0,1fr) 56px}
+ .phase-count{font-size:14px}
+}
+@media(max-width:900px){
+ .care-path{scroll-margin-top:12px;--space:clamp(9px,2.75vw,14px);--num:clamp(27px,7.5vw,34px)}
+ .care-path .path-cover{min-height:clamp(86px,23vw,107px);padding-block:15px}
+ .care-path h2{font-size:clamp(24px,6.75vw,30px)}
+ .care-path h2 span{font-size:clamp(12px,3.4vw,15px);margin-bottom:5px;gap:4px}
+ .care-path h2 em{padding-left:5px}
+ .care-path .path-image{width:42%}
+ .care-path#path-1 .path-image{width:37%}
+ .path-lead{font-size:clamp(15px,4vw,18px);line-height:1.5;margin-top:5px;padding-bottom:12px;letter-spacing:-.04em}
+ .care-phase{grid-template-columns:var(--num) minmax(0,1fr) clamp(48px,14.4vw,66px);padding-block:11px;min-height:77px}
+ .phase-photo{border-radius:9px}
+ .phase-text h3{font-size:clamp(17px,4.65vw,20px)}
+ .phase-text p{font-size:clamp(15px,3.9vw,17px);margin-top:3px;line-height:1.43}
+ .care-path-note{font-size:12px}
+}
+@media(max-width:350px){
+ .care-path{--space:7px;--num:25px}
+ .care-phase{grid-template-columns:var(--num) minmax(0,1fr) 45px}
+ .phase-count{font-size:13px}
+ .phase-text h3{font-size:16px}
+ .phase-text p{font-size:14px}
+}
+
+/* Use the same clinical photographs and accent colors as each treatment. */
+.cavity-consult:has(.care-links){border-bottom:0;background:linear-gradient(115deg,#fbf7f2,#fffcf9 76%)}
+.cavity-consult:has(.care-links) .cavity-layout{padding-bottom:clamp(17px,4vw,28px)}
+.care-links{
+ display:grid;grid-template-columns:minmax(0,1fr);gap:10px;
+ margin:clamp(15px,3.6vw,22px) auto 0;max-width:540px;scroll-margin-top:20px
+}
+.care-links .ask-cta[data-care-path]{
+ --end:#8d4241;--start:#412a26;
+ position:relative;isolation:isolate;overflow:hidden;
+ display:flex;align-items:center;justify-content:flex-start;
+ min-width:0;min-height:clamp(60px,16.4vw,76px);padding:10px clamp(16px,5vw,28px);gap:.65em;
+ color:white;border:none;border-radius:10px;
+ background:linear-gradient(113deg,var(--start),var(--end) 72%);
+ font-size:clamp(16px,4.6vw,20px);letter-spacing:-.04em;word-break:keep-all;
+ box-shadow:0 4px 9px #38231626,inset 0 1px #ffffff30
+}
+.care-links .ask-cta[data-care-path="1"]{--start:#302c2d;--end:#26496b}
+.care-links .link-photo{
+ position:absolute;inset:0 0 0 auto;width:min(42%,162px);z-index:-1;
+ mask-image:linear-gradient(90deg,transparent 0%,#000 53%);opacity:.96
+}
+.care-links [data-care-path="1"] .link-photo{width:min(39%,139px)}
+.care-links .ask-cta svg{width:1.17em;height:1.17em;color:#ffb659;stroke-width:2.2;flex:none}
+.q-page .care-links .ask-cta[data-care-path]::after{display:none}
+.care-links .ask-cta:focus-visible{outline-offset:3px}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .care-links .link-photo,.care-links .ask-cta svg{transition:transform .22s ease}
+ .care-links .ask-cta:hover .link-photo{transform:scale(1.05)}
+ .care-links .ask-cta:hover svg{transform:translateX(3px)}
+}
+.cavity-divider{display:flex;align-items:center;gap:13px;width:min(90%,820px);margin:0 auto}
+.cavity-divider:before,.cavity-divider:after{
+ content:'';height:1px;flex:1;background:linear-gradient(90deg,transparent,#d19b6b)
+}
+.cavity-divider:after{transform:rotate(180deg)}
+.cavity-divider img{display:block}
+#faq[data-service="decay"]:has(.decay-faq-groups) .lead-question{font-size:clamp(18px,6.1vw,28px)}
+#faq[data-service="decay"]:has(.decay-faq-groups) .lead-question strong{white-space:nowrap}
+#content .treatment-group .ask-cta[data-care-path],#content .cavity-nerve[data-care-path]{
+ background:var(--care-action);color:white;border-radius:9px;box-shadow:var(--care-action-shadow)
+}
+.decay-faq-groups{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,5vw,60px);
+ width:90%;margin:clamp(16px,3vw,30px) auto 0;text-align:left
+}
+.decay-topic{scroll-margin-top:10px}
+.decay-topic:first-child{--care-accent:#853b3e;--care-tint:#faeae6}
+.decay-topic-head{
+ display:flex;align-items:center;justify-content:space-between;min-height:42px;
+ border-bottom:2px solid var(--care-accent);color:var(--care-accent)
+}
+.decay-topic-head h3{margin:0;font-size:clamp(17px,4.45vw,21px);letter-spacing:-.04em;font-weight:730}
+.decay-department{
+ display:inline-flex;align-items:center;gap:.3em;min-height:42px;color:inherit;
+ font-size:clamp(14px,3.7vw,16px);font-weight:620;letter-spacing:-.04em
+}
+.decay-department svg{width:1.17em;height:1.17em}
+.decay-department:hover{text-decoration:underline;text-underline-offset:3px}
+.decay-topic .prompt-set{width:100%;margin:0;gap:0;background:transparent}
+.decay-topic .prompt-set .bubble{
+ min-height:clamp(46px,12vw,58px);padding:10px 3px;
+ border:0;border-radius:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;
+ background:none;font-size:clamp(15px,4.14vw,18px);font-weight:600
+}
+.decay-topic .bubble+.bubble{border-top:1px solid #7a63562e}
+.decay-topic .bubble:is(:hover,:focus-visible){background:#fff}
+#content[data-care-tone="decay"] #faq:has(.decay-faq-groups)::after{
+ background:linear-gradient(#fffcf9,#fcf8f5ec 24%,#fcfaf7e6 57%,#fffdfbee 83%,#fff)
+}
+@media(max-width:759px){
+ .decay-faq-groups{grid-template-columns:1fr;width:min(90%,540px);gap:14px;margin-top:11px}
+ .q-page #faq[data-service="decay"]:has(.decay-faq-groups) #qaTitle{width:min(90%,540px)}
+}
+@media(min-width:760px){
+ .q-page #faq[data-service="decay"]:has(.decay-faq-groups) #qaTitle{max-width:495px}
+ #faq[data-service="decay"]:has(.decay-faq-groups) .lead-question{font-size:29px}
+}
+#faq .decay-faq-photo{
+ flex:0 0 32%;aspect-ratio:1.35;filter:saturate(.65);
+ mask-image:radial-gradient(ellipse closest-side,#000 50%,#000a 73%,transparent)
+}
+.care-phase .phase-specialty{
+ grid-column:2/-1;margin:0;display:flex;align-items:baseline;gap:.45em;color:var(--path-ink);
+ font-size:clamp(13px,3.6vw,15px);line-height:1.5;font-weight:620;text-wrap:balance;word-break:keep-all
+}
+.phase-specialty span{flex:none;color:#bd610e;font-size:1.12em}
+.care-phase:has(.phase-specialty){row-gap:6px}
+/* Use the same photo buttons on existing treatment pages. */
+.question-section .care-links{
+ width:min(92%,470px);margin-top:clamp(20px,4vw,32px);position:relative;z-index:2;text-align:left
+}
+.question-section .care-links .ask-cta[data-care-path]{
+ padding-inline:clamp(13px,4.6vw,26px);gap:clamp(5px,1.7vw,12px);
+ font-size:clamp(15px,4.2vw,19px);letter-spacing:-.045em;text-align:left
+}
+.question-section .care-links .link-photo{width:min(37%,158px)}
+.question-section .care-links .ask-cta>span:not(.link-photo){max-width:69%;text-wrap:balance}
+.question-section .care-links .ask-cta>svg{flex:none}
+.question-section[data-layout="edge"] .care-links{margin-top:-12px;padding-bottom:20px}
+
+.path-dialog .path-cover h2{max-width:65%;text-wrap:balance;word-break:keep-all;line-height:1.24}
+.path-dialog .care-path .path-image{right:1%;width:39%}
+.path-dialog .phase-text h3{word-break:keep-all;text-wrap:pretty}
+.path-dialog.long-path .care-phase{padding-block:8px;min-height:68px}
+.path-dialog.long-path .path-cover{min-height:90px;padding-block:12px}
+.path-dialog.long-path .path-lead{padding-bottom:12px}
+.path-dialog.long-path .phase-text p{margin-top:2px}
+.path-dialog.long-path:has(.care-phase:nth-child(6)) .care-phase{min-height:62px;padding-block:6px}
+.path-dialog.long-path:has(.care-phase:nth-child(6)) .phase-text p{font-size:clamp(14px,3.75vw,16px)}
+@media(max-width:360px){
+ .question-section .care-links{width:94%}
+ .question-section .care-links .ask-cta[data-care-path]{padding-inline:12px;gap:4px}
+ .path-dialog .care-path h2 span{font-size:clamp(11px,3.66vw,13px)}
+}
+
+/* 담당의 찾기와 의료진 소개의 배경에만 원내 사진 사용 */
+#content #faq[data-service="doctors"] {background:#faf6f0;isolation:isolate;overflow:hidden}
+#content #faq[data-service="doctors"]::before {
+  background:url("assets/lobby.webp") 37% 36%/cover no-repeat;
+  opacity:.38;filter:saturate(.74) blur(1px);
+}
+#content #faq[data-service="doctors"]::after {
+  background:linear-gradient(180deg,#fffaf45c,#fffaf40d 45%,#fffaf435 82%,#fffaf4ac);
+}
+#content #faq[data-service="doctors"] .lead-question {word-break:keep-all}
+#content #faq[data-service="doctors"] .lead-question strong {font-size:clamp(21px,6.95vw,35px)}
+#content .profile-story {position:relative;isolation:isolate;overflow:hidden;background:#faf7f2}
+#content .profile-story::before {
+  content:"";position:absolute;inset:-4px;z-index:-1;pointer-events:none;
+  background:url("assets/center.webp") 69% 35%/cover no-repeat;
+  opacity:.26;filter:saturate(.62) blur(1px);
+  mask-image:linear-gradient(180deg,#000c,#000 26%,#000b 78%,#0004);
 }
