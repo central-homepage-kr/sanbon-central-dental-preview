@@ -1,0 +1,741 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#211f1e">
+<title>20년 뒤를 생각하고 치료합니다 | 산본중심치과</title><link rel="icon" href="assets/imgGroup2.svg">
+<style>
+@font-face{font-family:Sans;src:url('care/assets/pretendard-400.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Sans;src:url('care/assets/pretendard-600.woff2') format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:Serif;src:url('care/assets/clinic-serif.woff') format('woff');font-weight:200 900;font-display:swap}
+*{box-sizing:border-box}
+html{--ink:#322b28;--copper:#82432d;--edge:clamp(32px,6.75vw,130px);color:var(--ink);font-family:Sans,'Malgun Gothic',sans-serif;line-height:1.55;letter-spacing:-.036em;word-break:keep-all;scroll-behavior:smooth}
+body,p,h1,h2,figure{margin:0}
+h1,h2{font-weight:400;letter-spacing:-.054em;line-height:1.31}
+img,video{display:block;max-width:100%}
+button,a,input{font:inherit;color:inherit;letter-spacing:inherit;text-decoration:none}
+button{padding:0;border:none;background:none;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:3px solid #e88924;outline-offset:4px}
+svg{display:block;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.55}
+svg[width="0"]{position:absolute}
+.compare #preview,html:not(.compare) #board{display:none}
+#preview{overflow:clip}
+header{height:88px;display:flex;align-items:center;justify-content:space-between;padding-inline:var(--edge);position:relative;z-index:2;gap:15px}
+.brand{width:157px;flex-shrink:0}
+header nav,.tools,.tools a,.tools button{display:flex;align-items:center;white-space:nowrap}
+header nav{gap:clamp(23px,3vw,58px);font-weight:600}
+.tools{gap:28px;font-size:15px}
+.tools a,.tools button,header>.brand,header>a,header nav a,footer a{display:flex;align-items:center;min-height:44px;gap:7px}
+.tools button,.tools a[aria-label]{justify-content:center;width:44px;margin:0 -8px}
+.hero{position:relative;isolation:isolate}
+.hero .copy{position:relative;z-index:1}
+.hero h1{font-size:clamp(44px,4.5vw,82px)}
+.hero p{font-size:clamp(17px,1.34vw,23px);font-weight:400;line-height:1.72}
+.direction{display:inline-flex;gap:24px;align-items:center;color:var(--copper);font:600 16px/1.4 Sans,sans-serif;letter-spacing:-.03em;min-height:44px;padding:5px 0;border-bottom:1px solid}
+.direction svg{stroke-width:1.15;transition:transform .22s}
+.direction:hover svg{transform:translateX(5px)}
+html{--page:min(86.5%,1160px);--ink:#292929;--copper:#82452b;--hair:#ddd9d5}
+header{position:sticky;top:0;background:#fffe;border-bottom:1px solid #31231a0e;backdrop-filter:blur(14px);height:82px}
+header .brand, dialog .brand{height:auto}
+header nav{font-weight:400}
+h1,h2,h3{font-weight:400;margin:0;letter-spacing:-.047em}
+p{color:#615d59;line-height:1.8;font-size:clamp(16px,1.32vw,19px);letter-spacing:-.026em;text-wrap:pretty}
+.intro{display:grid;grid-template-columns:43% 57%;min-height:clamp(505px,69svh,790px);background:#f7f6f3}
+.intro figure,.room{position:relative}
+.intro figure img,.room img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;object-position:51% 55%}
+.intro-copy{grid-area:1/1;align-self:center;padding:50px 4% 60px var(--edge)}
+h1{font-size:clamp(46px,4.18vw,76px);line-height:1.32}
+h1 span{color:#6a4233}
+.intro p{margin:27px 0 0;max-width:22em}
+.narrow{display:block}
+.more{display:inline-flex;align-items:center;position:relative;border:1px solid #c7c2bc;background:none;padding:12px 3.25em 12px 1.4em;margin:34px 22px 0 0;min-height:48px;font-size:16px;color:var(--ink);transition:background .24s}
+.more svg{position:absolute;right:-15px;color:var(--copper);stroke-width:1.2;transition:transform .24s}
+.more:hover svg{transform:translateX(5px)}
+.more:hover{background:#87432e0b}
+.people,.visit{width:var(--page);margin:auto}
+.line{display:flex;gap:28px;align-items:center;justify-content:center;margin:clamp(62px,6.4vw,100px) 0}
+.line:before,.line:after{content:'';height:1px;background:#dad6d1;flex:1}
+.line h2{font-size:19px;color:#594539;letter-spacing:-.025em}
+.doctor,.space,.visit{display:grid;align-items:center;grid-template-columns:1fr 1fr;gap:9%}
+.doctor{margin-bottom:clamp(48px,6vw,95px)}
+.doctor:nth-of-type(even) .portrait{grid-area:1/2}
+.portrait{background:#dfd9d3;overflow:hidden;aspect-ratio:1.08;display:block;position:relative}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 1%}
+.kang .portrait img{position:absolute;height:117%;top:4%;object-fit:contain}
+.park .portrait img,.im .portrait img{object-position:50% 3%}
+.text p{max-width:23.5em}
+.text .by{font-size:16px;line-height:1.8;color:#704831}
+.by b{font-size:21px;font-weight:600;color:#302926}
+h3,h2{font-size:clamp(28px,2.75vw,44px);line-height:1.38}
+h3{margin:23px 0 17px}
+.ask{text-align:center;margin:0 0 84px}
+.ask a{margin-top:0}
+.space{background:#f5f3ee;gap:6%;grid-template-columns:52% 42%}
+.room{min-height:405px;height:100%}
+.space p,.visit p{margin-top:20px}
+.visit{margin:90px auto;align-items:start;scroll-margin-top:110px}
+dl{font-size:17px;display:grid;grid-template-columns:39% 61%;line-height:1.9}
+dd{margin:0}
+.visit>div:first-child p{font-size:15px}
+footer{justify-content:center;gap:27px;display:flex;flex-wrap:wrap;align-items:center;color:white;background:#332d29;padding:24px var(--edge)}
+footer a{display:flex;align-items:center;min-height:44px}
+dialog{width:min(390px,96%);max-height:95dvh;box-sizing:border-box;border:none;padding:25px;color:#382d27}
+dialog::backdrop{background:#1f1b19a1}
+dialog>div,dialog a{display:flex;align-items:center;justify-content:space-between}
+dialog>div{margin-bottom:14px}
+dialog a{font-size:17px;min-height:49px;border-top:1px solid #e8e5e1}
+dialog button{min-height:44px;width:44px;display:grid;place-items:center}
+dialog a:last-child{color:#08734a}
+@media(min-width:1710px){.intro-copy{justify-self:end;width:740px}.intro{grid-template-columns:45% 55%}}
+@media(max-width:1180px){header nav{display:none}}
+@media(max-width:820px){
+ header{height:64px}
+ header .brand{width:clamp(108px,34vw,146px)}
+ .tools{gap:18px;font-size:14px}
+ .intro,.doctor,.space,.visit{display:block}
+ .intro{min-height:0;background:white}
+ .intro figure{height:clamp(228px,min(75vw,40svh),450px)}
+ .intro-copy{padding:clamp(32px,9vw,52px) var(--edge) 0}
+ h1{font-size:clamp(32px,8.65vw,46px);line-height:1.34}
+ p{font-size:clamp(15px,4vw,18px);line-height:1.7}
+ .intro p{margin-top:17px}
+ .narrow{display:block}
+ .more{font-size:14px;padding:11px 3em 11px 1.2em;min-height:44px;margin-top:24px}
+ .line{margin:54px 0 42px;gap:16px}
+ .line h2{font-size:16px}
+ .people{width:100%}
+ .line,.text{width:var(--page);margin-inline:auto}
+ .portrait{aspect-ratio:1.24;max-height:480px}
+ .text{padding:29px 0 0}
+ .text .by{font-size:14px}
+ .by b{font-size:19px}
+ h3,h2{font-size:clamp(24px,6.6vw,32px)}
+ h3{margin:14px 0}
+ .doctor{margin-bottom:54px}
+ .ask{margin-bottom:52px}
+ .room{height:58vw;min-height:190px;max-height:420px}
+ .space>div+div{padding:32px var(--edge) 42px}
+ .visit{margin:48px auto}
+ dl{font-size:16px}
+ .visit>div+div{margin-top:39px}
+ footer{gap:6px 18px;font-size:14px}
+}
+@media(max-width:350px){html{--edge:5.2vw}.tools{gap:14px;font-size:13px}.intro p{font-size:14.5px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style><style>header{position:fixed;inset:0 0 auto;color:white;background:transparent;border-color:#ffffff38;backdrop-filter:none;transition:background .28s;z-index:10;text-shadow:0 1px 7px #0005}
+header.solid{background:#302b2af7;backdrop-filter:blur(12px)}
+header a:hover,header button:hover{color:#ffdb94}
+.intro{min-height:100vh;min-height:100svh;position:relative;isolation:isolate;display:flex;align-items:flex-end;background:#191d20;color:white}
+.intro figure{z-index:-1;position:absolute;inset:0;height:100%;overflow:hidden}
+.intro figure img{object-position:40% 33%;width:79%;left:auto}
+.intro figure:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#191d20 21%,#181c20cc 34%,transparent 65%),linear-gradient(#0a0e1c9c,transparent 27%,transparent 54%,#0e131e80)}
+.intro-copy{width:auto;padding:130px 0 clamp(65px,14svh,180px) var(--edge);align-self:auto;text-shadow:0 1px 14px #17233044}
+.intro h1{font-size:clamp(43px,4.5vw,76px);font-weight:400;letter-spacing:-.055em;line-height:1.32}
+.intro strong{font-weight:600;color:#f6d89e}
+.intro p{color:#fffffff2;font-size:clamp(17px,1.35vw,22px);max-width:none;line-height:1.6;margin-top:22px}
+.intro .more{padding:21px 52px 4px 0;margin:26px 0 0;border:0;border-top:1px solid #ffffff5c;color:white;font-weight:600;font-size:clamp(16px,1.2vw,20px)}
+.intro .more svg{right:0;color:#f6d89e;width:34px}
+.intro .more:hover{background:none;color:#f8d89d}
+#rooms{scroll-margin-top:72px;display:block;background:#faf8f5;padding:clamp(48px,7vw,96px) 0}
+.room-head{text-align:center;margin-bottom:clamp(26px,3.8vw,50px)}
+#rooms h2{font-weight:600;color:#3b302c}
+#rooms p{margin-top:10px;line-height:1.5}
+.room-head br{display:none}
+.rooms74{width:min(90%,1080px);margin:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,1.5vw,22px);padding-bottom:36px}
+.cell74{background:#e2ded9;position:relative;isolation:isolate;overflow:hidden;border-radius:18px;aspect-ratio:.78;box-shadow:0 10px 25px #392c2310}
+.cell74:nth-child(even){transform:translateY(36px)}
+.tile74{position:absolute;inset:0;z-index:-1;display:block;background-position:center;background-size:cover;background-repeat:no-repeat;transition:scale .5s}
+.cell74:hover .tile74,.cell74:focus-visible .tile74{scale:1.05}
+.c-implant{background:linear-gradient(145deg,#dad7d4,#faf9f5 65%,#e5e1db)}
+.c-implant .tile74{background-image:url('care/assets/guide-cutouts.webp');background-position:0 0;background-size:300% 300%;width:96%;height:auto;aspect-ratio:1;left:2%;top:1%}
+.c-decay .tile74{background-image:url('care/assets/restore.webp');background-position:48% 48%}
+.c-veneer .tile74{background-image:url('care/assets/steps-smile.webp');background-size:520% auto;background-position:2.9% 50%;height:100%;top:0}
+.c-wisdom .tile74{background-image:url('care/assets/diagnose.webp');background-position:50% 50%}
+.tag74{position:absolute;inset:auto 6% 6%;display:flex;align-items:center;justify-content:space-between;gap:4px;min-height:33%;padding:11px 9%;border-radius:13px;box-shadow:0 7px 14px #1112;background:linear-gradient(115deg,#3b3231ed,#233342ed);backdrop-filter:blur(11px);color:#ffe1aa}
+.cell74:nth-child(even) .tag74{background:linear-gradient(115deg,#302c2de8,#1b3945ed)}
+.tag74 b{font-size:clamp(16px,1.48vw,22px);line-height:1.33;color:#fff;letter-spacing:-.04em;font-weight:600}
+.tag74 i{font:italic 18px/1 Georgia,serif}
+.tag74 svg{width:29px;height:29px;border-radius:50%;padding:6px;border:1px solid #edd3a585}
+.feature74{width:min(90%,635px);display:flex;gap:24px;align-items:center;margin:clamp(34px,4vw,66px) auto 0;padding:18px 0;border-block:1px solid #d9cec0;color:#8a5627;font-weight:600}
+.feature74 img{width:24%;height:auto;aspect-ratio:1.5;object-fit:cover;border-radius:9px}
+.feature74 b{display:block;font-size:clamp(15px,2vw,22px);margin-top:3px;color:#3e3026}
+.feature74 svg{margin-left:auto}
+@media(max-width:900px){
+ .intro figure img{width:100%;object-position:54% 25%}
+ .intro figure:after{background:linear-gradient(180deg,#111722a8,transparent 21%,#171c2403 33%,#141a27ae 57%,#131821e8 100%),linear-gradient(32deg,#171b22cf,transparent 59%)}
+ .intro-copy{padding:112px 0 max(66px,10svh) var(--edge)}
+ .intro h1{font-size:clamp(32px,9.2vw,50px)}
+ .intro p{font-size:clamp(14px,4.05vw,18px);margin-top:16px}
+ .intro .more{margin-top:19px;padding:15px 45px 3px 0;font-size:clamp(14px,4vw,17px)}
+ #rooms .rooms74{grid-template-columns:1fr 1fr;max-width:540px;padding:0 0 28px}
+ .cell74:nth-child(even){transform:translateY(28px)}
+ .room-head br{display:block}
+ .tag74 b{font-size:clamp(14px,4.15vw,20px)}
+ .tag74 i{font-size:clamp(14px,4vw,18px)}
+ .tag74{padding:9px 7%;border-radius:11px}
+ .tag74 svg{width:22px;height:22px;padding:4px}
+ .feature74{font-size:13px;gap:12px;max-width:540px}
+ .feature74 b{font-size:clamp(14px,4.25vw,20px)}
+ .feature74 img{aspect-ratio:1.18}
+ .feature74 svg{width:25px}
+}
+@media(max-width:360px){
+ .tag74{inset:auto 5% 5%;padding:8px 6%;gap:3px}
+ .tag74 svg{width:19px;height:19px;padding:3px}
+ .cell74{border-radius:14px}
+ .feature74{gap:9px}
+ .feature74 svg{width:20px}
+ .intro-copy{padding-bottom:48px}
+}
+@media(max-height:700px) and (orientation:portrait){
+ .intro-copy{padding-bottom:max(30px,6svh)}
+ .intro p{margin-top:12px}
+ .intro .more{margin-top:14px}
+}
+@media(max-height:560px) and (orientation:landscape){
+ .intro figure:after{background:linear-gradient(90deg,#14191fd9 0%,#181e26ac 28%,transparent 63%),linear-gradient(#0a0e1caa,transparent 37%,#0e131e69)}
+ .intro-copy{padding:90px 0 25px var(--edge)}
+ .intro h1{font-size:32px}
+ .intro p{font-size:14px;margin-top:8px}
+ .intro .more{margin-top:11px;font-size:14px;padding-top:6px}
+}
+@media(prefers-reduced-motion:reduce){.tile74,header{transition:none}}
+</style><style>@font-face{font-family:"Noto Sans KR";src:url('care/assets/clinic-sans.woff') format('woff');font-weight:100 900;font-style:normal;font-display:swap}
+html{font-family:"Noto Sans KR","Malgun Gothic",sans-serif}
+.intro{
+  background:#241d1a;--gold:#f5d498;
+  --head:clamp(25px,8.85vw,47px);--space:clamp(16px,2.5svh,30px);
+  --foot:clamp(94px,13svh,142px);
+}
+dialog a.menu-home{border:0;min-height:44px}
+.intro figure{background:linear-gradient(160deg,#957962 0%,#4b3a2e 58%,#231d19 100%)}
+.intro figure video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:53% 49%;pointer-events:none}
+.intro figure:after{background:linear-gradient(90deg,#201a17c9 0%,#2c25209c 30%,transparent 59%),linear-gradient(#211c1a96,transparent 22%,transparent 49%,#20181494)}
+.intro .intro-copy{padding-bottom:var(--foot);text-shadow:0 2px 10px #19141066}
+/* E. A single line connects the headline and its supporting copy. */
+.inscription{
+  --inset:calc(.73 * var(--head));--axis:calc(.12 * var(--head));--start:calc(.54 * var(--head));
+  isolation:isolate;width:max-content;max-width:100%;position:relative;color:#fffdf8;padding-left:var(--inset);
+}
+.inscription h1{font:240 calc(var(--head) * .92)/1.36 "Noto Sans KR",sans-serif;letter-spacing:-.053em}
+.inscription .first,.inscription h1 strong{display:block;white-space:nowrap}
+.inscription .first{color:inherit;font-size:.82em;letter-spacing:-.03em;font-weight:300}
+.inscription .year{color:inherit}
+.inscription h1 strong{font-size:1em;font-weight:510;color:#fffbf5;margin-top:.12em;letter-spacing:-.06em}
+.inscription h1 .key{color:var(--gold)}
+.inscription .clinic-message{
+  position:relative;margin:calc(1.7 * var(--space)) 0 0;color:#fffaf5;
+  font-size:clamp(16px,1.25vw,21px);line-height:1.69;letter-spacing:-.03em;
+  font-weight:340;word-break:keep-all;
+}
+.inscription::before{
+  content:"";position:absolute;top:var(--start);bottom:.78em;left:var(--axis);
+  width:1px;background:linear-gradient(#ffd38b,#e9c18a77 75%,#ffdda2);
+}
+.inscription::after,.inscription .clinic-message::after{
+  content:"";position:absolute;left:var(--axis);top:var(--start);transform:translate(-43%,-50%);
+  width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px #fbd48b27;
+}
+.inscription .clinic-message::after{
+  top:auto;left:calc(var(--axis) - var(--inset));bottom:.78em;transform:translate(-43%,50%);box-shadow:none;
+}
+.film-control{position:absolute;bottom:clamp(26px,5.6vh,68px);right:var(--edge);border:1px solid #fff8;background:#1b15132e;color:#fff;border-radius:50%;height:44px;width:44px;display:grid;place-items:center;transition:background .2s}
+.film-control:hover,.film-control:focus-visible{background:#1b151380}
+.film-control[hidden],.film-control .play,.film-control.paused .pause{display:none}
+.film-control.paused .play{display:block}
+@media(max-width:900px) and (orientation:portrait){
+ .intro-copy{padding-right:var(--edge);width:100%}
+ .intro .clinic-message{font-size:clamp(15px,4.1vw,19px)}
+ .intro figure video{height:70%;top:-3%;object-position:calc(63% - 13vw) center;mask-image:linear-gradient(#000 66%,transparent 100%);-webkit-mask-image:linear-gradient(#000 66%,transparent 100%)}
+ .intro figure:after{background:linear-gradient(180deg,#211b17ad 0%,transparent 20%,transparent 31%,#2a20199e 48%,#231c1870 65%,#211a1691 100%)}
+ .film-control{bottom:clamp(22px,4.5svh,56px);width:40px;height:40px;z-index:2}
+}
+@media(max-width:900px) and (max-height:700px) and (orientation:portrait){
+ .intro{--foot:84px;--space:14px;--head:min(8.85vw,5.15svh)}
+ .intro figure video{height:56%;top:0}
+ .film-control{bottom:21px;width:36px;height:36px}
+}
+@media(max-width:389px) and (orientation:portrait){
+ .intro-copy{padding-inline:5%}
+ .intro .clinic-message{font-size:clamp(14px,4.1vw,16px)}
+}
+@media(max-width:319px) and (orientation:portrait){
+ .intro-copy{padding-inline:3.7%}
+}
+@media(max-width:900px) and (orientation:landscape){
+ .intro figure:after{background:linear-gradient(90deg,#211a17c7,#211b189c 37%,transparent 70%),linear-gradient(#231c17ae,transparent 35%,#30271f77)}
+}
+@media(max-width:980px) and (orientation:landscape){
+ .intro{--head:min(6.2vw,6.85svh,46px);--foot:clamp(56px,11svh,95px);--space:clamp(10px,2.7svh,22px)}
+ .intro .intro-copy{padding-top:72px}
+}
+@media(max-width:980px) and (max-height:565px) and (orientation:landscape){
+ .intro .clinic-message{font-size:clamp(13px,3.65svh,16px)}
+}
+</style><style media="(min-width: 981px) and (orientation: landscape)">/* Compact symptom guide. Shared video, menu and contact bar are in home61.css. */
+.story-header{position:fixed;inset:0 0 auto;z-index:40}
+.sb-opening{grid-template-columns:48% 52%}
+.sb-gateway{align-self:center;max-width:820px;padding:clamp(23px,3.6svh,50px) clamp(36px,4vw,80px);scroll-margin-top:var(--bar61)}
+.sb-shortcuts{margin-top:clamp(9px,1.7svh,19px);position:relative;top:auto}
+.sb-shortcuts button{flex:1;min-height:48px;position:relative;color:#625650;letter-spacing:-.04em;font-size:clamp(15px,1.23vw,19px);font-weight:600;scroll-margin-top:calc(12px + var(--bar61))}
+.sb-shortcuts button[aria-selected=true]{font-weight:700;color:var(--sb-accent);box-shadow:0 2.5px 0 currentColor}
+.sb-shortcuts button[aria-selected=true]:after{content:"";position:absolute;left:50%;bottom:-8px;transform:translateX(-50%);border:6px solid transparent;border-top-color:currentColor;border-bottom:none}
+.sb-shortcuts button:hover{color:var(--sb-accent)}
+.sb-gateway :is(button,a):focus-visible{outline:2px solid #bd611b;outline-offset:1px;border-radius:3px}
+.map-panel{--accent:#913e36;--slope:#b65e35;--deep:#8a3435;--hint:#f6ebe4;scroll-margin-top:calc(62px + var(--bar61))}
+.map-panel[hidden]{display:none}
+#gum-care{--accent:#824553;--slope:#b65556;--deep:#684158;--hint:#f8eae8}
+#lost-care{--accent:#29596a;--hint:#e8f0ef}
+#other-care{--accent:#45547c;--hint:#eeedf5}
+.map-heading,.map-dr,.map-heading h3,.map-label,.map-fork h4,.map-fork a,.map-after,.map-after a,.map-footer,.map-footer nav{display:flex;align-items:center}
+.map-heading{justify-content:space-between;gap:5px;margin:clamp(16px,2.45svh,28px) 0 6px}
+.map-heading h3{font-size:clamp(16px,1.38vw,21px);font-weight:700;gap:.43em;line-height:1.28;letter-spacing:-.048em}
+.map-dr{font-size:clamp(13px,1.09vw,16px);color:#514039;gap:7px;font-weight:600;flex:none;min-height:40px}
+.thin-arrow{position:relative;display:inline-block;flex:none;width:1em;height:1.6px;background:currentColor;color:var(--accent)}
+.thin-arrow:after{content:"";position:absolute;width:.38em;height:.38em;border-top:1.65px solid;border-right:1.65px solid;right:0;top:50%;transform:translateY(-50%) rotate(45deg)}
+.map-heading .thin-arrow{font-size:.9em}
+.map-dr:after,.map-fork a:after,.map-after a:after{content:"";display:block;width:.37em;height:.37em;border-right:1.45px solid;border-top:1.45px solid;transform:rotate(45deg);color:inherit}
+.map-body{position:relative;display:grid;grid-template-columns:39% 61%;align-items:center;min-height:clamp(210px,28svh,316px)}
+.map-figure{width:77%;max-width:clamp(138px,21.5svh,218px);align-self:center;justify-self:start}
+.tooth-art{display:block;width:100%;height:auto;overflow:hidden;filter:drop-shadow(0 6px 6px #55321814)}
+.map-lines{position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none;fill:none;stroke:currentColor;stroke-width:1.65px;stroke-linejoin:round;stroke-linecap:round;color:var(--slope);overflow:visible;filter:drop-shadow(0 1px 1px #fffbf6)}
+.map-lines .line-1{color:#975022}
+.map-lines .line-2,#gum-care .map-lines .line-1{color:var(--deep)}
+.map-lines circle{fill:currentColor;stroke:white;stroke-width:1.4px}
+.map-rows{list-style:none;margin:0;padding:0}
+.map-rows li+li{border-top:1px solid var(--sb-rule)}
+.map-rows li a{display:block;padding:clamp(11px,1.8svh,21px) 0}
+.map-label{justify-content:space-between;gap:5px;font-size:clamp(17px,1.35vw,21px);letter-spacing:-.043em;line-height:1.35}
+.map-label i{margin-right:3px;font-size:.82em}
+.map-detail{display:block;margin-top:5px;color:#635751;font-size:clamp(14px,1.11vw,17px);line-height:1.45}
+.map-detail b{color:var(--accent);font-weight:600;display:inline-block;margin-right:.45em}
+.map-panel a:hover,.map-after a:hover{color:var(--accent,var(--sb-accent))}
+#gum-care .map-figure{width:92%;max-width:236px}
+#gum-care .map-rows li a{padding-block:clamp(14px,2.7svh,27px)}
+.map-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.map-rows li.individual a{display:grid;grid-template-columns:30% 70%;align-items:center;padding:0}
+.map-body:has(.individual){grid-template-columns:100%}
+.map-mini{display:flex;align-items:center;justify-content:space-evenly;padding-block:4px}
+.map-mini .tooth-art{width:58%;max-width:97px;height:clamp(67px,8.75svh,102px)}
+.map-mini .thin-arrow{width:17%;margin-inline:6% 11%;opacity:.85}
+.map-fork{background:linear-gradient(105deg,var(--hint),color-mix(in srgb,var(--hint) 46%,var(--sb-page)));margin-top:clamp(10px,1.4svh,18px);padding:13px 20px 9px;border-radius:13px}
+.map-fork h4{font-size:clamp(16px,1.22vw,19px);line-height:1.35;margin:0;gap:.55em}
+.map-fork svg{width:1.15em;height:1em;stroke:var(--accent);stroke-linecap:round;stroke-linejoin:round;stroke-width:2;fill:none}
+.map-fork>div{display:flex;align-items:center;gap:0 1.5em;flex-wrap:wrap;padding-left:1.9em;font-size:clamp(14px,1.11vw,17px)}
+.map-fork a,.map-after a{gap:6px;min-height:36px;color:var(--accent);font-weight:600}
+.map-after{justify-content:flex-end;gap:0 1.6em;margin-top:clamp(16px,2.4svh,28px);padding-top:10px;border-top:1px solid var(--sb-rule);font-size:clamp(14px,1.1vw,17px);color:var(--sb-quiet)}
+.map-after strong{margin-right:auto;font-weight:600;color:var(--sb-ink)}
+.map-footer{padding:20px 4%;background:#282423;color:#f3eae1;gap:30px;justify-content:space-between;letter-spacing:-.028em;font-size:14px}
+.map-footer nav{gap:10px 28px;flex-wrap:wrap}
+.map-footer a{padding:5px 0}
+@media(prefers-reduced-motion:no-preference){
+ .map-lines path:first-child{stroke-dasharray:580;animation:trace .65s ease-out both}
+ .map-label i{transition:transform .2s}
+ .map-rows a:hover i{transform:translateX(3px)}
+ @keyframes trace{from{stroke-dashoffset:580}to{stroke-dashoffset:0}}
+}
+@media(max-width:1079px){
+ .sb-opening{grid-template-columns:43% 57%}
+ .sb-gateway{padding-inline:3vw}
+ .sb-film p{max-width:22em}
+ .map-detail{letter-spacing:-.055em}
+}
+/* Desktop only. The video stays opaque on the left, then dissolves into the actual lobby. */
+header,header.solid{
+  height:clamp(68px,9svh,84px);padding-inline:clamp(36px,4.9vw,104px);
+  background:linear-gradient(170deg,#393332,#2d2928);border-bottom:1px solid #ffffff16;
+}
+header nav{font-weight:500}
+.intro{
+  --head:clamp(35px,min(3.57vw,6.45svh),68px);--foot:clamp(86px,12svh,170px);
+  --bar:clamp(68px,9svh,84px);
+  --gutter:clamp(36px,4.9vw,104px);
+  --paper:#fcf8f2;
+  display:grid;grid-template-columns:51.5% 48.5%;align-items:center;
+  padding-top:var(--bar);background:var(--paper);min-height:100svh;
+}
+.intro:before{
+  content:'';position:absolute;z-index:-2;inset:var(--bar) 0 0 24%;
+  background:linear-gradient(95deg,#fffcf6 19%,#fffcf6f5 35%,#fffcf6da 65%,#faf3e8c2),
+    url('care/assets/lobby.webp') center / cover no-repeat;
+}
+.intro figure{
+  inset:var(--bar) auto 0 0;height:auto;width:66%;
+  --blend:linear-gradient(to right,#000 41%,rgba(0,0,0,.985) 48%,rgba(0,0,0,.93) 55%,
+    rgba(0,0,0,.8) 62%,rgba(0,0,0,.59) 69%,rgba(0,0,0,.36) 76%,
+    rgba(0,0,0,.16) 83%,rgba(0,0,0,.045) 90%,transparent 100%);
+  -webkit-mask-image:var(--blend);mask-image:var(--blend);
+}
+.intro figure video{object-position:76% center}
+.intro figure:after{
+  background:linear-gradient(90deg,#1d151159,transparent 70%),
+    linear-gradient(180deg,#2118100a 0%,#20191219 26%,#2319129c 53%,#211915de);
+}
+.intro-copy{width:auto;justify-self:start;align-self:end;padding:40px 0 var(--foot) var(--gutter)}
+.film-control{right:auto;left:38%;bottom:clamp(30px,5.5svh,68px);z-index:2;background:#241c1857}
+.sb-gateway{
+  --sb-ink:#302724;--sb-accent:#8f442e;--sb-quiet:#655650;--sb-rule:#6b493e33;--sb-page:#fffaf5;
+  width:calc(100% - var(--gutter));max-width:780px;padding:clamp(20px,3svh,56px) 0;
+  margin:0 var(--gutter) 0 0;justify-self:start;grid-column:2;grid-row:1;
+  font-family:"Noto Sans KR","Malgun Gothic",sans-serif;font-weight:360;
+  color:var(--sb-ink);letter-spacing:-.027em;
+}
+.sb-gateway :is(input,button){font-family:inherit}
+.sb-gateway strong{font-weight:540;color:inherit}
+.sb-gateway h2{font-size:clamp(28px,2.28vw,43px);line-height:1.32;letter-spacing:-.055em;font-weight:310}
+.sb-gateway em{font-style:normal;color:var(--sb-accent);font-weight:535}
+.sb-pre{display:flex;align-items:center;gap:10px;color:#804630;font-size:clamp(13px,.95vw,16px);font-weight:490;letter-spacing:.035em;margin-bottom:9px}
+.sb-pre:before{content:'';height:1px;width:28px;background:#ac6740}
+.sb-shortcuts{display:flex;gap:clamp(20px,3vw,56px);margin-top:clamp(15px,3svh,35px)}
+.sb-shortcuts button{flex:none;min-height:42px;font-weight:410;color:#594e47}
+.sb-shortcuts button[aria-selected=true]{color:#823d29;font-weight:620;background:transparent;box-shadow:inset 0 -2px currentColor}
+.sb-shortcuts button[aria-selected=true]:after{display:none}
+.sb-shortcuts button:hover{color:#853f28}
+.sb-gateway h3{margin:0}
+.sb-face{width:36px;height:36px;display:block;background:#e4d6c2 center top / 110% auto no-repeat;border-radius:50%}
+.sb-park{background-image:url('care/assets/park.webp');background-size:164% auto;background-position:52% 9%}
+.sb-kang{background-image:url('care/assets/kang-profile.png')}
+.sb-im{background-image:url('care/assets/im.webp');background-position:50% 6%;background-size:155% auto}
+.map-heading{margin:clamp(9px,1.8svh,24px) 0 0}
+.sb-gateway .map-heading h3{font-size:clamp(14px,1vw,17px);font-weight:420;color:#624d43}
+.map-heading .thin-arrow{height:1px}
+.map-dr{min-height:36px;font-weight:510}
+.map-body{min-height:clamp(210px,30svh,336px);margin-top:clamp(10px,2.1svh,25px)}
+.map-figure{max-width:clamp(125px,19.2svh,215px)}
+.map-mini .tooth-art{height:clamp(53px,8.7svh,97px)}
+.map-rows li a{padding-block:clamp(9px,1.65svh,20px)}
+.map-rows .map-label{font-size:clamp(17px,1.33vw,23px)}
+.map-lines{stroke-width:1.3px}
+.map-detail{color:#594c44;font-weight:400}
+.map-detail b{font-weight:510}
+.map-rows a:hover .map-label,.map-dr:hover,.map-after a:hover{color:#9b482e}
+.map-after{margin-top:clamp(12px,1.85svh,22px);padding-top:8px}
+.map-after a{color:var(--sb-quiet);font-weight:420;min-height:32px}
+.map-dr:after,.map-after a:after{margin-right:2px}
+.find-symptom{
+  display:flex;align-items:center;margin-top:clamp(12px,2svh,22px);
+  border-bottom:1px solid #79583d9c;color:#84412b;
+}
+.find-symptom:focus-within{border-color:#8b462f;box-shadow:0 1px #8b462f}
+.find-symptom input{
+  flex:1;min-width:0;background:transparent;border:none;outline:none;
+  font-size:clamp(15px,1.11vw,18px);height:clamp(42px,5.8svh,55px);padding:0 4px;color:var(--sb-ink);
+}
+.find-symptom input::placeholder{color:#665951}
+.find-symptom button[type=submit]{order:-1;margin-left:-11px}
+.find-symptom input::-webkit-search-cancel-button{display:none}
+.find-symptom button:not([hidden]){display:grid;place-items:center;width:46px;align-self:stretch}
+.find-symptom .clear-query{color:var(--sb-quiet)}
+.sb-gateway.searching :is(.map-panel,.sb-shortcuts){display:none}
+#symptom-results{height:clamp(342px,50svh,555px);overflow:auto;overscroll-behavior:contain}
+.find-caption{padding:18px 0 10px;color:var(--sb-quiet);font-size:15px}
+.find-list a{display:flex;align-items:center;gap:14px;justify-content:space-between;border-top:1px solid var(--sb-rule);padding:clamp(12px,1.5svh,18px) 3px;font-weight:600;font-size:clamp(16px,1.3vw,21px)}
+.find-list a:hover{color:var(--sb-accent)}
+.find-list small{display:block;color:var(--sb-accent);font-size:.8em;font-weight:500}
+.find-list .thin-arrow{margin-right:5px;color:var(--sb-accent)}
+@media(max-width:1150px){
+  .intro{--gutter:3.6vw;grid-template-columns:50.5% 49.5%}
+  .map-label{font-size:16.5px}
+}
+@media(max-height:735px){
+  .sb-gateway{padding-block:16px}
+  .sb-pre{display:none}
+  .sb-gateway h2{font-size:clamp(25px,2vw,32px)}
+  .find-symptom,.sb-shortcuts{margin-top:9px}
+  .map-heading{margin:11px 0 1px}
+  .map-after{margin-top:10px;padding-top:5px}
+  .map-body{min-height:182px;margin-top:7px}
+  .intro-copy .clinic-message{font-size:clamp(15px,1.2vw,17px)}
+}
+@media(max-aspect-ratio:3/2){
+  .intro figure video{object-position:66% center}
+}
+@media(min-aspect-ratio:19/10){
+  .intro figure video{object-position:88% 43%}
+}
+</style><meta property="og:type" content="website">
+<meta property="og:title" content="20년 뒤를 생각하고 치료합니다 | 산본중심치과">
+<meta property="og:description" content="평소 검진받던 치과에서 까다로운 수술과 그 후의 관리까지.">
+<meta property="og:url" content="https://central-homepage-kr.github.io/sanbon-central-dental-preview/home-76-v94.html">
+<meta property="og:image" content="https://central-homepage-kr.github.io/sanbon-central-dental-preview/entry-76-v93.jpg"></head><body id="top"><svg width="0" height="0" aria-hidden="true"><defs>
+<symbol id="arrow" viewBox="0 0 38 16"><path d="M1 8h35L29 1"/></symbol>
+<symbol id="angle" viewBox="0 0 22 22"><path d="M7 4l7 7-7 7"/></symbol>
+<symbol id="search" viewBox="0 0 22 22"><circle cx="9" cy="9" r="6.9"/><path d="M14 14l6 6"/></symbol>
+<symbol id="menu" viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h20"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="M4 4l16 16M4 20L20 4"/></symbol>
+<symbol id="pause" viewBox="0 0 20 20"><path d="M7 4v12m6-12v12" stroke-width="2.3"/></symbol>
+<symbol id="play" viewBox="0 0 20 20"><path d="M6 4l10 6-10 6Z"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 2v19m-6-6 6 6 6-6"/></symbol>
+</defs></svg>
+
+<header><a href="#top"><img class="brand" src="white-76-v93.svg" width="175" height="40" alt="산본중심치과"></a><nav aria-label="주 메뉴"><a href="care/?v=b&amp;landing=76#profiles">의료진 소개</a><a href="care/?v=b&amp;landing=76#doctors">담당의 찾기</a><a href="care/?v=b&amp;landing=76#centers">분야별 전문센터</a><a href="care/?v=b&amp;landing=76#decay">일반진료</a><a href="care/?v=b&amp;landing=76#guide">임플란트 · 틀니</a><a href="care/?v=b&amp;landing=76#veneer">심미치료</a></nav>
+<div class="tools"><a href="care/search.html?v=b&amp;landing=76" aria-label="증상 검색"><svg width="21" height="21" aria-hidden="true"><use href="#search"/></svg></a><a class="reserve" href="https://naver.me/Fz8QwuP3" rel="noopener" target="_blank">진료 예약</a>
+<button type="button" id="toggle" aria-label="전체 메뉴" aria-haspopup="dialog"><svg width="23" height="23" aria-hidden="true"><use href="#menu"/></svg></button></div></header>
+<main>
+<section class="intro" aria-labelledby="intro74">
+    <figure>
+  <video id="reception-film" src="entry-76-v93.mp4" poster="entry-76-v93.jpg"
+     autoplay muted loop playsinline preload="auto" disablepictureinpicture
+     width="1920" height="1080" aria-label="산본중심치과 간판, 대표원장의 진료 모습, 접수대와 진료실 복도로 이어지는 원내 영상"></video>
+</figure>
+<button type="button" class="film-control" aria-controls="reception-film" aria-label="배경 영상 일시정지">
+  <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+    <path class="pause" d="M8 5v14M16 5v14" stroke-width="3"/><path class="play" d="M7 4l13 8-13 8Z" fill="currentColor" stroke="none"/>
+  </svg>
+</button>
+    <div class="intro-copy">
+      <div class="inscription">
+        <h1 id="intro74"><span class="first"><span class="year">20</span>년 뒤를</span> <strong><span class="key">생각하고</span> 치료합니다</strong></h1>
+        <p class="clinic-message">평소 검진받던 치과에서<br>까다로운 수술과 그 후의 관리까지.</p>
+      </div>
+    </div>
+    <template id="desktop-guide"><section class="sb-gateway" id="symptoms" aria-labelledby="sb-gateway-heading">
+ <div class="sb-gateway-head">
+  <div class="sb-pre">증상별 진료 안내</div>
+  <h2 id="sb-gateway-heading">내 치아는 지금 <em>어디쯤일까요?</em></h2>
+  <form class="find-symptom" role="search" aria-label="증상별 질문 검색">
+    <input type="search" aria-label="증상이나 진료명" autocomplete="off" maxlength="100" placeholder="증상이나 진료명을 입력해 보세요" aria-controls="symptom-results">
+    <button class="clear-query" type="button" aria-label="검색 지우고 증상 목록 보기" hidden><svg width="18" height="18" aria-hidden="true"><use href="#x"/></svg></button>
+    <button type="submit" aria-label="증상 검색"><svg width="21" height="21" aria-hidden="true"><use href="#search"/></svg></button>
+  </form>
+  <div id="symptom-results" hidden>
+    <div class="find-caption" role="status"></div>
+    <div class="find-list"></div>
+  </div>
+
+ </div>
+<div class="sb-shortcuts" role="tablist" aria-label="증상별 진료 선택"><button type="button" role="tab" id="symptom-tab-tooth" aria-selected="true" aria-controls="tooth-care" tabindex="0">충치·시림</button><button type="button" role="tab" id="symptom-tab-gum" aria-selected="false" aria-controls="gum-care" tabindex="-1">잇몸</button><button type="button" role="tab" id="symptom-tab-lost" aria-selected="false" aria-controls="lost-care" tabindex="-1">빠진 치아</button><button type="button" role="tab" id="symptom-tab-other" aria-selected="false" aria-controls="other-care" tabindex="-1">그 외 진료</button></div>
+<section role="tabpanel" id="tooth-care" aria-labelledby="symptom-tab-tooth" class="map-panel"><div class="map-body"><div class="map-figure"><svg class="tooth-art" viewBox="0 0 1024 1536" aria-hidden="true"><svg viewBox="0 0 1024 1536" overflow="hidden"><image width="1024" height="1536" href="care/assets/caries-section.webp"/></svg></svg></div><ul class="map-rows"><li data-point="0.51 0.195"><a href="care/?v=b&amp;landing=76#decay/from-search"><span class="map-sr">치아 표면 확인. </span><span class="map-label"><strong>검은 점이 보여요</strong><i class="thin-arrow" aria-hidden="true"></i></span><span class="map-detail"><b>보존과</b>착색과 초기 충치를 구분해요.</span></a></li><li data-point="0.62 0.327"><a href="care/?v=b&amp;landing=76#sensitive/q1/from-search"><span class="map-sr">상아질 확인. </span><span class="map-label"><strong>찬물에 이가 시려요</strong><i class="thin-arrow" aria-hidden="true"></i></span><span class="map-detail"><b>보존과</b>충치를 메워야 할지 살펴요.</span></a></li><li data-point="0.52 0.425"><a href="care/?v=b&amp;landing=76#decay/q5/from-search"><span class="map-sr">신경 확인. </span><span class="map-label"><strong>찬물을 마시면 한참 아파요</strong><i class="thin-arrow" aria-hidden="true"></i></span><span class="map-detail"><b>보존과</b>신경치료가 필요할지 살펴요.</span></a></li></ul><svg class="map-lines" aria-hidden="true"></svg></div><div class="map-heading"><h3>치아 표면 <span class="thin-arrow" aria-hidden="true"></span> 상아질 <span class="thin-arrow" aria-hidden="true"></span> 신경</h3><a class="map-dr" href="care/?v=b&amp;landing=76&amp;doctor=park#profiles"><span class="sb-face sb-park"></span>박슬지 원장</a></div></section>
+<section role="tabpanel" id="gum-care" aria-labelledby="symptom-tab-gum" class="map-panel" hidden><div class="map-body"><div class="map-figure"><svg class="tooth-art" viewBox="0 0 682 501" aria-hidden="true"><svg viewBox="828 0 682 501" overflow="hidden"><image width="1536" height="1024" href="care/assets/sketch-8.webp"/></svg></svg></div><ul class="map-rows"><li data-point="0.53 0.596"><a href="care/?v=b&amp;landing=76#gum/from-search"><span class="map-sr">잇몸 확인. </span><span class="map-label"><strong>양치할 때 피가 나요</strong><i class="thin-arrow" aria-hidden="true"></i></span><span class="map-detail"><b>치주과</b>잇몸 틈의 깊이와 염증을 살펴요.</span></a></li><li data-point="0.59 0.86"><a href="care/?v=b&amp;landing=76#gum/q2/from-search"><span class="map-sr">잇몸뼈 확인. </span><span class="map-label"><strong>씹을 때 이가 흔들려요</strong><i class="thin-arrow" aria-hidden="true"></i></span><span class="map-detail"><b>치주과</b>뿌리를 받치는 뼈를 확인해요.</span></a></li></ul><svg class="map-lines" aria-hidden="true"></svg></div><div class="map-heading"><h3>잇몸 <span class="thin-arrow" aria-hidden="true"></span> 잇몸뼈</h3><a class="map-dr" href="care/?v=b&amp;landing=76&amp;doctor=kang#profiles"><span class="sb-face sb-kang"></span>강명범 대표원장</a></div></section>
+<section role="tabpanel" id="lost-care" aria-labelledby="symptom-tab-lost" class="map-panel" hidden><div class="map-body"><ul class="map-rows"><li class="individual"><a href="care/?v=b&amp;landing=76#implant/q1/from-search"><span class="map-mini"><svg class="tooth-art" viewBox="0 0 525 630" aria-hidden="true"><svg viewBox="15 0 525 630" overflow="hidden"><image width="1254" height="1254" href="care/assets/dental-motion.webp"/></svg></svg><i class="thin-arrow" aria-hidden="true"></i></span><span><span class="map-label"><strong>이를 빼야 한다고 들었어요</strong><i class="thin-arrow" aria-hidden="true"></i></span><span class="map-detail"><b>보존과·치주과</b>살릴 방법을 먼저 찾아요.</span></span></a></li><li class="individual"><a href="care/?v=b&amp;landing=76#implant/from-search"><span class="map-mini"><svg class="tooth-art" viewBox="0 0 525 504" aria-hidden="true"><svg viewBox="676 670 525 504" overflow="hidden"><image width="1254" height="1254" href="care/assets/dental-motion.webp"/></svg></svg><i class="thin-arrow" aria-hidden="true"></i></span><span><span class="map-label"><strong>치아가 빠졌어요</strong><i class="thin-arrow" aria-hidden="true"></i></span><span class="map-detail"><b>치주과</b>임플란트 자리를 살펴요.</span></span></a></li><li class="individual"><a href="care/?v=b&amp;landing=76#redo/from-search"><span class="map-mini"><svg class="tooth-art" viewBox="0 0 475 483" aria-hidden="true"><svg viewBox="1040 10 475 483" overflow="hidden"><image width="1536" height="1024" href="care/assets/sketch-1.webp"/></svg></svg><i class="thin-arrow" aria-hidden="true"></i></span><span><span class="map-label"><strong>심은 이가 흔들려요</strong><i class="thin-arrow" aria-hidden="true"></i></span><span class="map-detail"><b>치주과</b>보철물과 주변 뼈를 확인해요.</span></span></a></li></ul></div><div class="map-heading"><h3>발치 전부터 임플란트까지</h3><a class="map-dr" href="care/?v=b&amp;landing=76&amp;doctor=kang#profiles"><span class="sb-face sb-kang"></span>강명범 대표원장</a></div></section>
+<section role="tabpanel" id="other-care" aria-labelledby="symptom-tab-other" class="map-panel" hidden><div class="map-body"><ul class="map-rows"><li class="individual"><a href="care/?v=b&amp;landing=76#braces/from-search"><span class="map-mini"><svg class="tooth-art" viewBox="0 0 639 492" aria-hidden="true"><svg viewBox="63 523 639 492" overflow="hidden"><image width="1536" height="1024" href="care/assets/sketch-10.webp"/></svg></svg><i class="thin-arrow" aria-hidden="true"></i></span><span><span class="map-label"><strong>치아가 겹쳐요</strong><i class="thin-arrow" aria-hidden="true"></i></span><span class="map-detail"><b>교정과</b>배열과 맞물림을 함께 봐요.</span></span></a></li><li class="individual"><a href="care/?v=b&amp;landing=76#veneer/from-search"><span class="map-mini"><svg class="tooth-art" viewBox="0 0 674 517" aria-hidden="true"><svg viewBox="6 0 674 517" overflow="hidden"><image width="1536" height="1024" href="care/assets/sketch-10.webp"/></svg></svg><i class="thin-arrow" aria-hidden="true"></i></span><span><span class="map-label"><strong>앞니 모양이 신경 쓰여요</strong><i class="thin-arrow" aria-hidden="true"></i></span><span class="map-detail"><b>보존과·교정과</b>치아를 살릴 방법을 찾아요.</span></span></a></li><li class="individual"><a href="care/?v=b&amp;landing=76#jaw/from-search"><span class="map-mini"><svg class="tooth-art" viewBox="0 0 726 489" aria-hidden="true"><svg viewBox="0 0 726 489" overflow="hidden"><image width="1536" height="1024" href="care/assets/sketch-9.webp"/></svg></svg><i class="thin-arrow" aria-hidden="true"></i></span><span><span class="map-label"><strong>턱에서 소리가 나고 아파요</strong><i class="thin-arrow" aria-hidden="true"></i></span><span class="map-detail"><b>강명범 대표원장</b>턱관절과 근육을 살펴요.</span></span></a></li></ul></div><div class="map-heading"><h3>치열과 미소, 턱관절</h3><a class="map-dr" href="care/?v=b&amp;landing=76&amp;doctor=im#profiles"><span class="sb-face sb-im"></span>임재형 원장</a></div></section>
+ <nav class="map-after" aria-label="진료 후 관리">
+  <strong>치료 후에도</strong><a href="care/?v=b&amp;landing=76#lifelong/from-search">평생 잇몸관리</a><a href="care/?v=b&amp;landing=76#warranty/from-search">치료 보증제도</a>
+ </nav>
+</section></template>
+</section><section class="people" aria-label="담당의가 답하는 진료 이야기">
+  <div class="line"><h2>의료진이 답합니다</h2></div>
+  <article class="doctor kang">
+    <a class="portrait" href="care/?v=b&amp;landing=76&amp;doctor=kang#profiles" aria-label="강명범 대표원장 소개"><img src="assets/img26.png" alt="강명범 대표원장" loading="lazy"></a>
+    <div class="text"><p class="by">치주과 · 통합치의학과 전문의<br><b>강명범</b> 대표원장</p>
+    <h3>흔들리는 이도<br>살릴 수 있나요?</h3><p>이가 흔들릴 때는 치아를 받치는 잇몸과 뼈를 봅니다. 잇몸을 치료한 뒤에도 이 치아로 편하게 씹을 수 있을지 함께 살핍니다.</p>
+    <a class="more" href="care/?v=b&amp;landing=76#doctors/q6">답변 전체 보기<svg width="38" height="16" aria-hidden="true"><use href="#arrow"/></svg></a></div></article><article class="doctor park">
+    <a class="portrait" href="care/?v=b&amp;landing=76&amp;doctor=park#profiles" aria-label="박슬지 원장 소개"><img src="care/assets/park.webp" alt="박슬지 원장" loading="lazy"></a>
+    <div class="text"><p class="by">치과보존과 전문의<br><b>박슬지</b> 원장</p>
+    <h3>신경치료를<br>피할 수 있을까요?</h3><p>충치가 깊어도 치아 속 신경이 회복될 가능성이 있는지 먼저 살핍니다. 검사 결과를 보며 어떤 부분을 남길 수 있는지 설명드립니다.</p>
+    <a class="more" href="care/?v=b&amp;landing=76#doctors/q7">답변 전체 보기<svg width="38" height="16" aria-hidden="true"><use href="#arrow"/></svg></a></div></article><article class="doctor im">
+    <a class="portrait" href="care/?v=b&amp;landing=76&amp;doctor=im#profiles" aria-label="임재형 원장 소개"><img src="care/assets/im.webp" alt="임재형 원장" loading="lazy"></a>
+    <div class="text"><p class="by">치과교정과 전문의<br><b>임재형</b> 원장</p>
+    <h3>앞니만 교정할 수<br>있나요?</h3><p>앞니를 가지런히 옮겼을 때 위아래 치아가 어떻게 만날지 살핍니다. 필요한 공간과 어금니의 맞물림을 보고 교정 범위를 정합니다.</p>
+    <a class="more" href="care/?v=b&amp;landing=76#doctors/q15">답변 전체 보기<svg width="38" height="16" aria-hidden="true"><use href="#arrow"/></svg></a></div></article>
+  <div class="ask"><a class="more" href="care/search.html?v=b&amp;landing=76">내 증상으로 답변 찾기<svg width="38" height="16" aria-hidden="true"><use href="#arrow"/></svg></a></div>
+</section>
+<section class="space" id="rooms" aria-labelledby="room-title">
+    <div class="room-head"><h2 id="room-title">분야별 전문센터</h2><p>진료 공간과 담당 의료진을 함께 만나보세요.</p></div>
+    <div class="rooms74"><a class="cell74 c-implant" href="care/?v=b&amp;landing=76#centers/implant" aria-label="임플란트 수술센터">
+     <span class="tile74" aria-hidden="true"></span>
+     <span class="tag74"><i>01</i><b>임플란트<br>수술</b><svg width="25" height="25" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span>
+    </a><a class="cell74 c-decay" href="care/?v=b&amp;landing=76#centers/decay" aria-label="충치·신경치료센터">
+     <span class="tile74" aria-hidden="true"></span>
+     <span class="tag74"><i>02</i><b>충치·<br>신경치료</b><svg width="25" height="25" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span>
+    </a><a class="cell74 c-veneer" href="care/?v=b&amp;landing=76#centers/veneer" aria-label="앞니 심미치료센터">
+     <span class="tile74" aria-hidden="true"></span>
+     <span class="tag74"><i>03</i><b>앞니<br>심미치료</b><svg width="25" height="25" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span>
+    </a><a class="cell74 c-wisdom" href="care/?v=b&amp;landing=76#centers/wisdom" aria-label="사랑니 발치센터">
+     <span class="tile74" aria-hidden="true"></span>
+     <span class="tag74"><i>04</i><b>사랑니<br>발치</b><svg width="25" height="25" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span>
+    </a></div>
+    <a class="feature74" href="care/?v=b&amp;landing=76#decay/microscope">
+      <img loading="lazy" src="microscope-76-v93.png" width="120" height="90" alt="치과용 미세현미경 예시 이미지">
+      <span>치과보존과<b>미세현미경으로 보는 치아 속</b></span>
+      <svg width="32" height="17" aria-hidden="true"><use href="#arrow"/></svg>
+    </a>
+    </section><section class="visit" id="visit">
+ <div><h2>진료시간</h2><dl><dt>월 · 수</dt><dd>10:00 – 21:00 · 야간</dd><dt>화 · 목 · 금</dt><dd>10:00 – 19:00</dd><dt>토요일</dt><dd>09:00 – 13:30</dd><dt>점심시간</dt><dd>13:00 – 14:00</dd></dl><p>토요일은 점심시간 없이 진료합니다.<br>일요일과 공휴일은 휴진입니다.</p></div>
+ <div><h2>오시는 길</h2><p>경기도 군포시 산본로323번길 16-6 신명타워 6층<br>산본역 3번 출구 육교 앞</p>
+ <a class="more" href="https://map.naver.com/p/search/산본중심치과">네이버 지도 보기<svg width="38" height="16" aria-hidden="true"><use href="#arrow"/></svg></a></div>
+</section>
+</main>
+<footer><a href="#top"><b>산본중심치과</b></a><a href="tel:031-349-2882">031-349-2882</a><a class="reserve" href="https://naver.me/Fz8QwuP3" rel="noopener" target="_blank">진료 예약</a></footer>
+<dialog aria-label="전체 메뉴"><div><a class="menu-home" href="#top"><img class="brand" src="logo-76-v93.svg" width="175" height="40" alt="산본중심치과"></a><button type="button" aria-label="메뉴 닫기"><svg width="22" height="22" aria-hidden="true"><use href="#x"/></svg></button></div>
+<a href="care/?v=b&amp;landing=76#profiles">의료진 소개</a><a href="care/?v=b&amp;landing=76#doctors">담당의 찾기</a><a href="care/?v=b&amp;landing=76#centers">분야별 전문센터</a><a href="care/?v=b&amp;landing=76#decay">일반진료</a><a href="care/?v=b&amp;landing=76#guide">임플란트 · 틀니</a><a href="care/?v=b&amp;landing=76#veneer">심미치료</a><a href="care/?v=b&amp;landing=76#warranty">안심보증시스템</a><a href="care/search.html?v=b&amp;landing=76">증상 검색</a><a href="#rooms">전문센터 둘러보기</a><a href="care/?v=b&amp;landing=76#decay/microscope">치과용 미세현미경</a><a href="#visit">진료시간과 오시는 길</a><a class="reserve" href="https://naver.me/Fz8QwuP3" rel="noopener" target="_blank">진료 예약</a></dialog>
+<script>
+const topBar=document.querySelector('header');
+    const shade=()=>topBar.classList.toggle('solid',scrollY>28);
+    addEventListener('scroll',shade,{passive:true});shade();
+    const dialog=document.querySelector("dialog");
+document.querySelector("#toggle").onclick=()=>dialog.showModal();
+dialog.addEventListener('click',e=>{ if(e.target.closest('button,a')||e.target===dialog)dialog.close() });
+</script><script>(() => {
+ const video = document.getElementById('reception-film');
+ const button = document.querySelector('.film-control');
+ const motion = matchMedia('(prefers-reduced-motion: reduce)');
+ let paused = motion.matches;
+ let visible = true;
+ function controls() {
+   button.classList.toggle('paused', video.paused);
+   button.setAttribute('aria-label',video.paused ? '배경 영상 재생' : '배경 영상 일시정지');
+ }
+ function sync() {
+   if (paused || document.hidden || !visible) video.pause();
+   else video.play().catch(controls);
+   controls();
+ }
+ video.muted = true;
+ video.autoplay = !paused;
+ button.onclick = () => {
+   paused = !video.paused;
+   sync();
+ };
+ video.addEventListener('play',controls);
+ video.addEventListener('pause',controls);
+ video.addEventListener('error',()=>{button.hidden=true});
+ document.addEventListener('visibilitychange',sync);
+ motion.addEventListener('change', e => {paused=e.matches;sync()});
+ if ('IntersectionObserver' in window) {
+   new IntersectionObserver(([item])=>{visible=item.isIntersecting;sync()}).observe(video);
+ }
+ sync();
+})();
+</script><script>(() => {
+  const template = document.getElementById('desktop-guide');
+  const desktop = matchMedia('(min-width: 981px) and (orientation: landscape)');
+  const root = template.content.querySelector('.sb-gateway');
+  const tabs = [...root.querySelectorAll('[role=tab]')];
+  const panels = [...root.querySelectorAll('[role=tabpanel]')];
+  const input = root.querySelector('input');
+  const clear = root.querySelector('.clear-query');
+  const results = root.querySelector('#symptom-results');
+  const caption = root.querySelector('.find-caption');
+  const list = root.querySelector('.find-list');
+  const anchor = tab => '#' + tab.id.slice('symptom-'.length);
+
+  // Anchor each leader line to the diagram and symptom, including after zoom or a font swap.
+  function draw() {
+    if (!root.isConnected || root.classList.contains('searching')) return;
+    const panel = panels.find(p => !p.hidden);
+    const svg = panel.querySelector('.map-lines');
+    if (!svg) return;
+    const area = svg.getBoundingClientRect();
+    const art = panel.querySelector('.tooth-art').getBoundingClientRect();
+    if (!area.width || !art.width) return;
+    svg.innerHTML = [...panel.querySelectorAll('[data-point]')].map((row, i) => {
+      const [fx, fy] = row.dataset.point.split(' ').map(Number);
+      const label = row.querySelector('.map-label').getBoundingClientRect();
+      const x = art.left - area.left + art.width * fx, y = art.top - area.top + art.height * fy;
+      const tx = label.left - area.left - 9, ty = label.top - area.top + label.height / 2;
+      const bend = (x + tx) / 2;
+      return '<g class="line-' + i + '"><path d="M' + x + ' ' + y + ' C' + bend + ' ' + y + ' ' +
+        bend + ' ' + ty + ' ' + tx + ' ' + ty + '"/><path d="M' + (tx-4) + ' ' + (ty-4) +
+        'l4 4-4 4"/><circle cx="' + x + '" cy="' + y + '" r="3.5"/></g>';
+    }).join('');
+  }
+
+  function select(index, update) {
+    tabs.forEach((tab, i) => {
+      tab.setAttribute('aria-selected', String(i === index));
+      tab.tabIndex = i === index ? 0 : -1;
+      panels[i].hidden = i !== index;
+    });
+    if (update) history.replaceState(history.state, '', anchor(tabs[index]));
+    draw();
+  }
+  tabs.forEach((tab, i) => {
+    tab.onclick = () => select(i, true);
+    tab.onkeydown = event => {
+      const pos = {ArrowLeft:(i+tabs.length-1)%tabs.length, ArrowRight:(i+1)%tabs.length,
+        Home:0, End:tabs.length-1}[event.key];
+      if (pos === undefined) return;
+      event.preventDefault();
+      select(pos, true);
+      tabs[pos].focus({preventScroll:true});
+    };
+  });
+
+  // Search in memory using the same index as the clinic's full question search.
+  let indexPromise;
+  async function loadIndex() {
+    const read = async name => {
+      const res = await fetch('care/' + name + '.json?v=39', {cache:'no-cache'});
+      if (!res.ok) throw Error(name);
+      return res.json();
+    };
+    const [module, clinic, services] = await Promise.all([
+      import('./care/question-index.js?v=2'), read('clinic'), read('services')
+    ]);
+    return module.createIndex(clinic, services);
+  }
+  function result(href, title, category) {
+    const link = document.createElement('a');
+    link.href = href;
+    const copy = document.createElement('span');
+    if (category) {
+      const tag = document.createElement('small');
+      tag.textContent = category;
+      copy.append(tag);
+    }
+    copy.append(title);
+    const arrow = document.createElement('i');
+    arrow.className = 'thin-arrow';
+    arrow.setAttribute('aria-hidden','true');
+    link.append(copy, arrow);
+    return link;
+  }
+  async function search() {
+    const text = input.value.trim();
+    root.classList.toggle('searching', !!text);
+    results.hidden = clear.hidden = !text;
+    list.replaceChildren();
+    results.scrollTop = 0;
+    if (!text) return draw();
+    caption.textContent = '질문을 찾고 있습니다.';
+    try {
+      const lookup = await (indexPromise ||= loadIndex());
+      if (text !== input.value.trim()) return;
+      const {rows, topics} = lookup(text);
+      const link = id => 'care/?v=b&landing=76#' + id + '/from-search';
+      caption.textContent = rows.length ? '관련 질문 ' + rows.length + '개' :
+        topics.length ? '관련 진료' : '관련 질문이 없어요. ‘시린 이’처럼 짧게 입력해 보세요.';
+      rows.forEach(r => list.append(result(link(r.key), r.q, r.name)));
+      topics.forEach(t => list.append(result(link(t.id), t.name, '진료 안내')));
+    } catch {
+      indexPromise = null;
+      if (text !== input.value.trim()) return;
+      caption.textContent = '검색 목록을 불러오지 못했습니다.';
+      list.append(result('care/search.html?v=b&landing=76','증상 검색 페이지 열기'));
+    }
+  }
+  input.addEventListener('input', search);
+  clear.onclick = () => { input.value = ''; search(); input.focus(); };
+  input.onkeydown = e => {
+    if (e.isComposing) return;
+    if (e.key === 'Escape' && input.value) {e.preventDefault(); clear.click();}
+    if (e.key === 'ArrowDown' && list.firstElementChild) {e.preventDefault(); list.firstElementChild.focus();}
+  };
+  root.querySelector('form').onsubmit = async event => {
+    event.preventDefault();
+    if (!input.value.trim()) return input.focus();
+    await search();
+    (list.firstElementChild || input).focus({preventScroll:true});
+  };
+
+  const observer = new ResizeObserver(draw);
+  function restore() {
+    if (!desktop.matches) {
+      observer.disconnect();
+      template.content.append(root);
+      return;
+    }
+    if (!root.isConnected) {
+      template.before(root);
+      panels.forEach(p => observer.observe(p.querySelector('.map-body')));
+      document.fonts.ready.then(draw);
+    }
+    const active = tabs.findIndex(t => anchor(t) === location.hash);
+    select(Math.max(0, active), false);
+  }
+  desktop.addEventListener('change', restore);
+  window.addEventListener('hashchange', restore);
+  window.addEventListener('pageshow', restore);
+  restore();
+})();
+</script></body></html>
