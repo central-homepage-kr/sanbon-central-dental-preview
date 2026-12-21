@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>산본중심치과 메인 시안</title>
+<link rel="icon" href="assets/imgGroup2.svg">
+<style>
+html,body{height:100%;margin:0;background:#eeeae6;overflow:hidden}
+iframe{position:absolute;display:block;top:0;left:50%;border:0;transform-origin:top center;background:#fff;box-shadow:0 5px 36px #342d2b18}
+</style>
+<meta property="og:type" content="website">
+<meta property="og:title" content="20년 뒤를 생각하고 치료합니다 | 산본중심치과">
+<meta property="og:description" content="평소 검진받던 치과에서 까다로운 수술과 그 후의 관리까지.">
+<meta property="og:url" content="https://central-homepage-kr.github.io/sanbon-central-dental-preview/view-76-v97.html">
+<meta property="og:image" content="https://central-homepage-kr.github.io/sanbon-central-dental-preview/entry-76-v93.jpg"></head>
+<body>
+<script>
+const phone = new URLSearchParams(location.search).get('view') === 'mobile';
+const url = new URL('home-76-v97.html', location.href);
+url.hash = location.hash;
+const desktop = matchMedia('(min-width:981px) and (orientation: landscape)').matches;
+if ((!phone && desktop) || (phone && innerWidth <= 500 && innerHeight >= innerWidth)) {
+  location.replace(url.href);
+} else {
+  const frame = document.createElement('iframe');
+  frame.title = document.title = '산본중심치과 · ' + (phone ? '모바일 시안' : 'PC 시안');
+  frame.allow = 'autoplay; fullscreen';
+  function size() {
+    const w = phone ? 390 : 1440;
+    const scale = Math.min(1, innerWidth / w);
+    const h = phone ? Math.min(844, Math.round(innerHeight / scale)) : 900;
+    const ratio = Math.min(scale, innerHeight / h);
+    frame.width = w;
+    frame.height = h;
+    frame.style.top = (innerHeight - h * ratio)/2 + 'px';
+    frame.style.transform = 'translateX(-50%) scale(' + ratio + ')';
+  }
+  size();
+  frame.src = url.href;
+  document.body.append(frame);
+  addEventListener('resize', size);
+}
+</script>
+<noscript><a href="home-76-v97.html">산본중심치과 메인 열기</a></noscript>
+</body>
+</html>
